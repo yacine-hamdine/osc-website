@@ -7,7 +7,7 @@ main > div:not(#illustration){
 }
 
 #illustration{
-    width: 100%;
+    height: calc(100vh - 65px);
     display: flex;
     align-items: center;
     justify-content: center;
@@ -72,6 +72,10 @@ main > div:not(#illustration){
 @media screen and (min-width: 767px) and (max-width: 991px){
     /* Tablet */
 
+    #illustration{
+        height: calc(100vh - 60px);
+    }
+
     .category{
         padding: 25px 40px;
     }
@@ -86,6 +90,11 @@ main > div:not(#illustration){
 @media screen and (min-width: 50px) and (max-width: 767px){
 
     /* Mobile */
+
+    #illustration{
+        height: auto;
+        width: 100%;
+    }
 
     .category{
         padding: 15px 20px;

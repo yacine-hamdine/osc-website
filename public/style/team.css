@@ -1,0 +1,139 @@
+main{
+    width: 100%;
+}
+
+main > div:not(#illustration){
+    margin: 50px 0;
+}
+
+#illustration{
+    height: calc(100vh - 65px);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    background: rgb(32,5,52);
+    background: linear-gradient(0deg, rgba(32,5,52,1) 0%, rgba(250,90,6,.25) 50%, rgba(32,5,52,1) 100%);
+}
+
+#illustration svg{
+    width: 100% !important;
+    height: 100% !important;
+}
+
+#core-team{
+    display: flex;
+    flex-direction: column;
+    justify-content: space-around;
+    align-items: center;
+}
+
+#core-team h2{
+    text-align: center;
+}
+
+#core-team h2 *{
+    word-break: break-word;
+}
+
+#core-team #team{
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: space-around;
+    align-items: center;
+    gap: 20px;
+    padding: 20px 100px;
+}
+
+
+#core-team #team .member{
+    display: flex;
+    flex-direction: column;
+    justify-content: space-around;
+    align-items: center;
+    width: 300px;
+    height: 300px;
+    gap: 5px;
+}
+
+#core-team #team .member *{
+    text-align: center;
+}
+
+#core-team #team .member .photo{
+    width: 150px;
+    overflow: hidden;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    aspect-ratio: 1;
+}
+
+#core-team #team .member .photo img{
+    width: 100%;
+    border-radius: 50%;
+}
+
+#core-team #team .member .photo::after{
+    display: inline-block;
+    position: absolute;
+    top: 110px;
+    left: 180px;
+    width: 40px;
+    height: 40px;
+    padding: 7px;
+    background-color: var(--bg-dprpl);
+    border-radius: 50%;
+}
+
+#core-team #team .member.president .photo::after{
+    content: url('../assets/icons/president.svg');
+}
+
+#core-team #team .member.vice-president .photo::after{
+    content: url('../assets/icons/vice-president.svg');
+}
+
+#core-team #team .member.treasurer .photo::after{
+    content: url('../assets/icons/treasurer.svg');
+}
+
+#core-team #team .member.leader .photo::after{
+    content: url('../assets/icons/leader.svg');
+}
+
+#core-team #team .member.manager .photo::after{
+    content: url('../assets/icons/manager.svg');
+}
+
+#core-team #team .member.co-manager .photo::after{
+    content: url('../assets/icons/co-manager.svg');
+}
+
+@media screen and (min-width: 767px) and (max-width: 991px){
+    /* Tablet */
+
+    #illustration{
+        height: calc(100vh - 60px);
+    }
+
+    #core-team #team{
+        gap: 20px;
+        padding: 15px 0;
+    }
+
+}
+
+@media screen and (min-width: 50px) and (max-width: 767px){
+    /* Mobile */
+
+    #illustration{
+        height: auto;
+        width: 100%;
+    }
+
+    #core-team #team{
+        gap: 15px;
+        padding: 10px 0;
+    }
+
+}

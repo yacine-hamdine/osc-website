@@ -51,8 +51,14 @@ main > div:not(#illustration){
     justify-content: space-around;
     align-items: center;
     width: 300px;
-    height: 300px;
+    min-height: 300px;
     gap: 5px;
+    background: var(--bg-glass);
+    box-shadow: var(--shdw-glass);
+    backdrop-filter: var(--filter-glass);
+    -webkit-backdrop-filter: var(--filter-glass);
+    border-radius: 20px;
+    padding: 20px 10px;
 }
 
 #core-team #team .member *{

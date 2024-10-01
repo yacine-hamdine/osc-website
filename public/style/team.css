@@ -6,6 +6,12 @@ main > div:not(#illustration){
     margin: 50px 0;
 }
 
+h2{
+    text-align: center;
+    word-break: break-all;
+    margin: 0 10px;
+}
+
 #illustration{
     height: calc(100vh - 65px);
     display: flex;
@@ -25,10 +31,6 @@ main > div:not(#illustration){
     flex-direction: column;
     justify-content: space-around;
     align-items: center;
-}
-
-#core-team h2{
-    text-align: center;
 }
 
 #core-team h2 *{
@@ -113,6 +115,86 @@ main > div:not(#illustration){
 
 #core-team #team .member.co-manager .photo::after{
     content: url('../assets/icons/co-manager.svg');
+}
+
+#departments{
+    display: flex;
+    flex-direction: column;
+    justify-content: space-around;
+    align-items: center;
+    gap: 10px;
+}
+
+#departments .department{
+    display: flex;
+    flex-direction: column;
+    justify-content: space-around;
+    align-items: center;
+    gap: 10px;
+    background: var(--bg-glass);
+    box-shadow: var(--shdw-glass);
+    backdrop-filter: var(--filter-glass);
+    -webkit-backdrop-filter: var(--filter-glass);
+    padding: 20px 0;
+}
+
+#departments .department .sub-departments{
+    display: flex;
+    flex-direction: column;
+    justify-content: space-around;
+    align-items: center;
+    gap: 20px;
+}
+
+#departments .department .sub-departments .sub-department{
+    display: flex;
+    flex-direction: column;
+    justify-content: space-around;
+    align-items: center;
+    background: var(--bg-glass);
+    box-shadow: var(--shdw-glass);
+    backdrop-filter: var(--filter-glass);
+    -webkit-backdrop-filter: var(--filter-glass);
+    border-radius: 20px;
+    width: 90%;
+    padding: 20px 0;
+}
+
+#departments .department .sub-departments .sub-department .team{
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    align-items: center;
+}
+
+#departments .department .sub-departments .sub-department .team .member{
+    display: flex;
+    flex-direction: column;
+    justify-content: space-around;
+    align-items: center;
+    width: 300px;
+    min-height: 300px;
+    gap: 5px;
+    border-radius: 20px;
+    padding: 20px 10px;
+}
+
+#departments .department .sub-departments .sub-department .team .member *{
+    text-align: center;
+}
+
+#departments .department .sub-departments .sub-department .team .member .photo{
+    width: 150px;
+    overflow: hidden;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    aspect-ratio: 1;
+}
+
+#departments .department .sub-departments .sub-department .team .member .photo img{
+    width: 100%;
+    border-radius: 50%;
 }
 
 @media screen and (min-width: 767px) and (max-width: 991px){

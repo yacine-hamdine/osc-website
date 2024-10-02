@@ -1,0 +1,46 @@
+main{
+    width: 100%;
+}
+
+main > div:not(#illustration){
+    margin: 50px 0;
+}
+
+h2{
+    text-align: center;
+    word-break: break-all;
+    margin: 0 10px;
+}
+
+#illustration{
+    height: calc(100vh - 65px);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    background: rgb(32,5,52);
+    background: linear-gradient(0deg, rgba(32,5,52,1) 0%, rgba(250,90,6,.25) 50%, rgba(32,5,52,1) 100%);
+}
+
+#illustration svg{
+    width: 100% !important;
+    height: 100% !important;
+}
+
+@media screen and (min-width: 767px) and (max-width: 991px){
+    /* Tablet */
+
+    #illustration{
+        height: calc(100vh - 60px);
+    }
+
+}
+
+@media screen and (min-width: 50px) and (max-width: 767px){
+    /* Mobile */
+
+    #illustration{
+        height: auto;
+        width: 100%;
+    }
+
+}

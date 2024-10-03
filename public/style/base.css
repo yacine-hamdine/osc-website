@@ -148,6 +148,7 @@ body{
     justify-content: center;
     padding-top: 60px;
     background-color: var(--bg-dprpl);
+    color: #ffffff;
 }
 
 header{

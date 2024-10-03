@@ -8,7 +8,7 @@ main > div:not(#illustration){
 
 h2{
     text-align: center;
-    word-break: break-all;
+    word-break: break-word;
     margin: 0 10px;
 }
 
@@ -26,11 +26,265 @@ h2{
     height: 100% !important;
 }
 
+/* START OF : USE ONLY WHEN REGISRATIONS ARE OPENED, REMOVE OTHERWISE */
+
+#register{
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    padding: 10px 15px;
+    gap: 20px;
+    background: rgba(65, 32, 90, 0.2);
+    position: relative;
+    overflow: hidden;
+}
+
+#register:before{
+    content: '';
+    position: absolute;
+    top: 0;
+    left: -150%;
+    width: 150%;
+    height: 100%;
+    background: linear-gradient(90deg, transparent 0%, rgba(65, 32, 90, 0.7) 50%, transparent 100%);
+    animation: shimmer 2s infinite alternate;
+    z-index: -1;
+}
+
+@keyframes shimmer{
+    0%{
+        transform: translateX(-100%);
+    }
+    100%{
+        transform: translateX(100%);
+    }
+}
+
+#register a{
+    width: 100%;
+    height: 50px;
+    border: none;
+    outline: none;
+    color: #fff;
+    background: var(--fg-orng);
+    cursor: pointer;
+    position: relative;
+    z-index: 0;
+    border-radius: 50px;
+    padding: 7px 50px;
+}
+
+#register a:before{
+    content: '';
+    background: linear-gradient(45deg, #DA4D04, #AE92C2, #E2FF00);
+    position: absolute;
+    top: -2px;
+    left: -2px;
+    background-size: 400%;
+    z-index: -1;
+    filter: blur(5px);
+    width: calc(100% + 4px);
+    height: calc(100% + 4px);
+    animation: glowing 20s linear infinite;
+    opacity: 1; /* Set to 1 to make it visible permanently */
+    border-radius: 50px;
+}
+
+#register a:after{
+    z-index: -1;
+    content: '';
+    position: absolute;
+    width: 100%;
+    height: 100%;
+    background: var(--fg-orng);
+    left: 0;
+    top: 0;
+    border-radius: 50px;
+}
+
+@keyframes glowing{
+    0% { background-position: 0 0; }
+    50% { background-position: 400% 0; }
+    100% { background-position: 0 0; }
+}
+
+/* -- END OF : USE ONLY WHEN REGISRATIONS ARE OPENED, REMOVE OTHERWISE -- */
+
+#wbq{
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: space-around;
+    align-items: center;
+    gap: 20px;
+    padding: 20px 100px;
+}
+
+#wbq > div{
+    width: 400px;
+    height: 400px;
+    background: var(--bg-glass);
+    box-shadow: var(--shdw-glass);
+    backdrop-filter: var(--filter-glass);
+    -webkit-backdrop-filter: var(--filter-glass);
+    border-radius: 20px;
+    padding: 15px 20px;
+    display: flex;
+    flex-direction: column;
+    justify-content: space-around;
+    align-items: center;
+}
+
+ul, ol{
+    list-style-position: inside;
+}
+
+#steps{
+    display: flex;
+    flex-direction: column;
+    justify-content: space-around;
+    align-items: center;
+    gap: 10px;
+}
+
+#steps #map{
+    width: 95%;
+    max-width: 1400px;
+    display: grid;
+    grid-template-columns: 1fr 35px 1fr 1fr 35px 1fr 1fr 35px 1fr; 
+    grid-template-areas: "b1 n1 p1 p1 n2 p2 p2 n3 b2" "d1 d1 d1 d2 d2 d2 d3 d3 d3";
+}
+
+#steps #map .road.blank.b1{
+    grid-area: b1;
+}
+
+#steps #map .road.node.n1{
+    grid-area: n1;
+}
+
+#steps #map .road.path.p1{
+    grid-area: p1;
+}
+
+#steps #map .road.node.n2{
+    grid-area: n2;
+}
+
+#steps #map .road.path.p2{
+    grid-area: p2;
+}
+
+#steps #map .road.node.n3{
+    grid-area: n3;
+}
+
+#steps #map .road.blank.b2{
+    grid-area: b2;
+}
+
+#steps #map .details.d1{
+    grid-area: d1;
+}
+
+#steps #map .details.d2{
+    grid-area: d2;
+}
+
+#steps #map .details.d3{
+    grid-area: d3;
+}
+
+#steps #map .road{
+    display: flex;
+    justify-content: center;
+    align-items: center;
+}
+
+#steps #map .road.node span{
+    background-color: var(--fg-prpl);
+    width: 35px;
+    height: 35px;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    border-radius: 50%;
+}
+
+#steps #map .road hr{
+    width: 100%;
+    height: 2px;
+    background-color: #ffffff;
+}
+
+#steps #map .details{
+    display: flex;
+    flex-direction: column;
+    justify-content: start;
+    align-items: center;
+    gap: 10px;
+    padding: 20px;
+}
+
+#steps #map .details h2{
+    display: flex;
+    flex-direction: row;
+    gap: 5px;
+}
+
+#steps #map .details .icon{
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    width: 37px;
+}
+
+#steps #map .details .icon svg{
+    width: 100% !important;
+}
+
+#faq{
+    display: flex;
+    flex-direction: column;
+    justify-content: space-around;
+    align-items: center;
+    gap: 10px;
+}
+
+#faq #questions{
+    display: flex;
+    flex-direction: column;
+    justify-content: space-around;
+    align-items: center;
+    gap: 20px;
+    padding: 0 5px;
+}
+
+#faq #questions .question{
+    background: var(--bg-glass);
+    box-shadow: var(--shdw-glass);
+    backdrop-filter: var(--filter-glass);
+    -webkit-backdrop-filter: var(--filter-glass);
+    padding: 10px 15px;
+    border-radius: 20px;
+    width: 100%;
+    max-width: 850px;
+    cursor: pointer;
+}
+
 @media screen and (min-width: 767px) and (max-width: 991px){
     /* Tablet */
 
     #illustration{
         height: calc(100vh - 60px);
+    }
+
+    #wbq{
+        padding: 20px 50px;
+    }
+
+    #wbq > div{
+        height: auto;
     }
 
 }
@@ -41,6 +295,37 @@ h2{
     #illustration{
         height: auto;
         width: 100%;
+    }
+
+    #wbq{
+        padding: 15px 5px;
+    }
+
+    #wbq > div{
+        height: auto;
+    }
+
+    #steps #map .road.blank{
+        display: none;
+    }
+
+    #steps #map .road.path hr{
+        width: 2px;
+        height: 100%;
+    }
+
+    #steps #map .details{
+        padding: 0 10px 25px 20px;
+    }
+
+    #steps #map .details > div{
+        width: 100%;
+    }
+
+    #steps #map{
+        grid-template-columns: 35px 1fr 1fr 1fr 1fr;
+        grid-template-rows: 35px auto 35px auto 35px auto;
+        grid-template-areas: "n1 d1 d1 d1 d1" "p1 d1 d1 d1 d1" "n2 d2 d2 d2 d2" "p2 d2 d2 d2 d2" "n3 d3 d3 d3 d3" "p3 d3 d3 d3 d3";
     }
 
 }

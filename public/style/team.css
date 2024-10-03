@@ -89,7 +89,7 @@ h2{
     width: 40px;
     height: 40px;
     padding: 7px;
-    background-color: var(--bg-dprpl);
+    background: #280c3c;
     border-radius: 50%;
 }
 
@@ -197,6 +197,57 @@ h2{
     border-radius: 50%;
 }
 
+#alumni{
+    display: flex;
+    flex-direction: column;
+    justify-content: space-around;
+    align-items: center;
+}
+
+#alumni h2 *{
+    word-break: break-word;
+}
+
+#alumni #team{
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: space-around;
+    align-items: center;
+    gap: 20px;
+    padding: 20px 100px;
+}
+
+
+#alumni #team .member{
+    display: flex;
+    flex-direction: column;
+    justify-content: space-around;
+    align-items: center;
+    width: 300px;
+    min-height: 300px;
+    gap: 5px;
+    border-radius: 20px;
+    padding: 20px 10px;
+}
+
+#alumni #team .member *{
+    text-align: center;
+}
+
+#alumni #team .member .photo{
+    width: 150px;
+    overflow: hidden;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    aspect-ratio: 1;
+}
+
+#alumni #team .member .photo img{
+    width: 100%;
+    border-radius: 50%;
+}
+
 @media screen and (min-width: 767px) and (max-width: 991px){
     /* Tablet */
 
@@ -205,6 +256,11 @@ h2{
     }
 
     #core-team #team{
+        gap: 20px;
+        padding: 15px 0;
+    }
+
+    #alumni #team{
         gap: 20px;
         padding: 15px 0;
     }
@@ -220,6 +276,11 @@ h2{
     }
 
     #core-team #team{
+        gap: 15px;
+        padding: 10px 0;
+    }
+
+    #alumni #team{
         gap: 15px;
         padding: 10px 0;
     }

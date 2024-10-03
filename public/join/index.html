@@ -331,6 +331,276 @@
             </svg>                                                 
         </div>
 
+        <!-- START OF : USE ONLY WHEN REGISRATIONS ARE OPENED, REMOVE OTHERWISE -->
+
+        <div id="register">
+            <div>
+                <h2>
+                    <span class=" title prpl-clr">REGISTRATIONS</span>
+                    <span class="title">ARE OPENED !</span>
+                </h2>
+            </div>
+            <div>
+                <a href="./register.html">REGISTER !</a>
+            </div>
+            <div>
+                <span id="countDown-timer" class="subtitle"></span>
+            </div>
+            <script>
+                // Set the date we're counting down to
+                let countDownDate = new Date("Oct 17, 2024 23:59:59").getTime();
+
+                // Update the count down every 1 second
+                let x = setInterval(function() {
+
+                // Get today's date and time
+                let now = new Date().getTime();
+
+                // Find the distance between now and the count down date
+                let distance = countDownDate - now;
+
+                // Time calculations for days, hours, minutes and seconds
+                let days = Math.floor(distance / (1000 * 60 * 60 * 24));
+                let hours = Math.floor((distance % (1000 * 60 * 60 * 24)) / (1000 * 60 * 60));
+                let minutes = Math.floor((distance % (1000 * 60 * 60)) / (1000 * 60));
+                let seconds = Math.floor((distance % (1000 * 60)) / 1000);
+
+                // Display the result in the element with id="demo"
+                document.getElementById("countDown-timer").textContent = days + "d " + hours + "h "
+                + minutes + "m " + seconds + "s ";
+
+                // If the count down is finished, write some text
+                if (distance < 0) {
+                    clearInterval(x);
+                    document.getElementById("demo").innerHTML = "EXPIRED";
+                }
+                }, 1000);
+            </script>
+        </div>
+
+        <!-- END OF : USE ONLY WHEN REGISRATIONS ARE OPENED, REMOVE OTHERWISE -->
+
+        <div id="wbq">
+            <div id="why" class="sda">
+                <div>
+                    <h2 class="subtitle">Why Join Us ?</h2>
+                </div>
+                <div class="text">
+                    By joining <span class="orgn-clr">Open Source Club</span>, you’ll become part of a thriving community of <span class="prpl-clr">developers</span>, <span class="prpl-clr">designers</span>, <span class="prplclr">content creators</span>, and <span class="prpl-clr">thinkers</span> who are <span class="orgn-clr">passionate</span> about <span class="orgn-clr">creating</span> and <span class="orgn-clr">sharing knowledge</span> <span class="prpl-clr">freely</span>.
+                    <br>
+                    Whether you’re new to computer science or a seasoned professional, whether you have a sci-clubbing experience or not, our club provides opportunities for growth, collaboration, and innovation, all in a warm, sustainable and inclusive environment !
+                </div>
+            </div>
+            <div id="benefits" class="sda">
+                <div>
+                    <h2 class="subtitle">Membership Benefits !</h2>
+                </div>
+                <div>
+                    <ul class="text">
+                        <li>
+                            <span class="prpl-clr">Skills</span>
+                            <span class="orgn-clr">Development</span> :
+                            Work on real open-source projects and gain hands-on experience.
+                        </li>
+                        <li>
+                            <span class="prpl-clr">Collaborative</span>
+                            <span class="orgn-clr">Learning</span> :
+                            Network and collaborate with like-minded and common-interests individuals.
+                        </li>
+                        <li>
+                            <span class="prpl-clr">Exclusive</span>
+                            <span class="orgn-clr">Events</span> :
+                            Attend workshops, hackathons, and talks from experts in the field.
+                        </li>
+                        <li>
+                            <span class="prpl-clr">Community</span>
+                            <span class="orgn-clr">Support</span> :
+                            Get help from experienced mentors and peers in the club.
+                        </li>
+                        <li>
+                            <span class="prpl-clr">Portfolio</span>
+                            <span class="orgn-clr">Building</span> :
+                            Contribute to open-source projects to showcase your skills.
+                        </li>
+                    </ul>
+                </div>
+            </div>
+            <div id="qualifications" class="sda">
+                <div>
+                    <h2 class="subtitle">Qualifications To Join Us :</h2>
+                </div>
+                <div>
+                    <ol class="text">
+                        <li>
+                            A <span class="prpl-clr">student</span> in <span class="orgn-clr">Algeria</span>.
+                        </li>
+                        <li>
+                            A <span class="prpl-clr">linkedin</span> <span class="orgn-clr">profile</span> for the pro-world.
+                        </li>
+                        <li>
+                            A <span class="prpl-clr">decent</span> <span class="orgn-clr">commitment</span> to the club.
+                        </li>
+                    </ol>
+                </div>
+            </div>
+        </div>
+
+        <div id="steps">
+            <div class="sda">
+                <h2>
+                    <span class="title prpl-clr">HOW TO</span>
+                    <span class="title">JOIN US ?</span>
+                </h2>
+            </div>
+            <div id="map">
+                <!-- ROAD -->
+                <div class="road blank b1 subtitle sda">
+                    &nbsp;
+                </div>
+                <div class="road node n1 subtitle sda">
+                    <span>1</span>
+                </div>
+                <div class="road path p1 subtitle sda">
+                    <hr>
+                </div>
+                <div class="road node n2 subtitle sda">
+                    <span>2</span>
+                </div>
+                <div class="road path p2 subtitle sda">
+                    <hr>
+                </div>
+                <div class="road node n3 subtitle sda">
+                    <span>3</span>
+                </div>
+                <div class="road blank b2 subtitle sda">
+                    &nbsp;
+                </div>
+
+                <!-- DETAILS -->
+                <div class="details d1">
+                    <div class="sda">
+                        <h2 class="subtitle">
+                            <span class="icon">
+                                <svg viewBox="0 0 25 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+                                    <path d="M19.5556 0H2.44444C1.1 0 0 1.2 0 2.66667V21.3333C0 22.8 1.1 24 2.44444 24H19.5556C20.9 24 22 22.8 22 21.3333V2.66667C22 1.2 20.9 0 19.5556 0ZM4.88889 5.33333H7.33333V8H4.88889V5.33333ZM4.88889 10.6667H7.33333V13.3333H4.88889V10.6667ZM4.88889 16H7.33333V18L7.07495 18.6667H4.88889V16ZM17.1111 18.6667H14.341L17.1111 16V18.6667ZM11.7051 13.3333H9.77778V10.6667H14.341L11.7051 13.3333ZM17.1111 8H9.77778V5.33333H17.1111V8Z" fill="#DA4D04"/>
+                                    <path d="M17.1111 8H9.77778V5.33333H17.1111V8Z" fill="#E2FF00"/>
+                                    <path d="M4.88889 5.33333H7.33333V8H4.88889V5.33333Z" fill="#E2FF00"/>
+                                    <path d="M4.88889 10.6667H7.33333V13.3333H4.88889V10.6667Z" fill="#E2FF00"/>
+                                    <path d="M4.88889 16H7.33333V18L7.07495 18.6667H4.88889V16Z" fill="#E2FF00"/>
+                                    <path d="M17.1111 18.6667H14.341L17.1111 16V18.6667Z" fill="#E2FF00"/>
+                                    <path d="M11.7051 13.3333H9.77778V10.6667H14.341L11.7051 13.3333Z" fill="#E2FF00"/>
+                                    <path d="M22.8879 5.53749L23.4779 6.12749C24.2909 6.94149 24.1679 8.38449 23.2009 9.35049L11.0339 21.5175L7.09189 22.9595C6.59689 23.1415 6.11489 22.9055 6.01689 22.4345C5.98388 22.2636 5.99947 22.0869 6.06189 21.9245L7.53189 17.9485L19.6649 5.81449C20.6319 4.84849 22.0749 4.72349 22.8879 5.53749Z" fill="#E2FF00"/>
+                                </svg> 
+                            </span>
+                            <span>
+                                Regitration
+                            </span>
+                        </h2>
+                    </div>
+                    <div class="text sda">
+                        - Once the registration opened, you will have to fill the registration form.
+                        <br>
+                        - You will receive an interview appointment email from us.
+                        <br>
+                        - Confirm your attendance and prepare yourself.
+                    </div>
+                </div>
+                <div class="details d2">
+                    <div class="sda">
+                        <h2 class="subtitle">
+                            <span class="icon">
+                                <svg viewBox="0 0 37 36" fill="none" xmlns="http://www.w3.org/2000/svg">
+                                    <path d="M18.0777 6.0425C18.078 5.24898 17.9219 4.46318 17.6183 3.73002C17.3148 2.99685 16.8698 2.33068 16.3087 1.76957C15.7475 1.20847 15.0814 0.76343 14.3482 0.459884C13.615 0.156339 12.8292 0.00023724 12.0357 0.000500039H6.11973C5.31981 -0.00979159 4.52581 0.138874 3.78379 0.43787C3.04178 0.736867 2.36653 1.18024 1.79723 1.74227C1.22793 2.30429 0.775903 2.97378 0.467385 3.71188C0.158868 4.44999 0 5.24201 0 6.042C0 6.84199 0.158868 7.63401 0.467385 8.37211C0.775903 9.11022 1.22793 9.77971 1.79723 10.3417C2.36653 10.9038 3.04178 11.3471 3.78379 11.6461C4.52581 11.9451 5.31981 12.0938 6.11973 12.0835H7.27773V15.0005C7.27773 15.0005 18.0777 13.5425 18.0777 6.0425Z" fill="#E2FF00"/>
+                                    <path d="M26.1197 1.0005C25.3262 1.00024 24.5404 1.15634 23.8072 1.45988C23.0741 1.76343 22.4079 2.20847 21.8468 2.76957C21.2857 3.33068 20.8407 3.99685 20.5371 4.73002C20.2336 5.46318 20.0775 6.24898 20.0777 7.0425C20.0777 14.5425 29.6777 16.0005 29.6777 16.0005V13.0835H30.0357C30.8356 13.0938 31.6297 12.9451 32.3717 12.6461C33.1137 12.3471 33.7889 11.9038 34.3582 11.3417C34.9275 10.7797 35.3796 10.1102 35.6881 9.37211C35.9966 8.63401 36.1555 7.84199 36.1555 7.042C36.1555 6.24201 35.9966 5.44999 35.6881 4.71188C35.3796 3.97378 34.9275 3.30429 34.3582 2.74227C33.7889 2.18024 33.1137 1.73687 32.3717 1.43787C31.6297 1.13887 30.8356 0.990208 30.0357 1.0005H26.1197Z" fill="#E2FF00"/>
+                                    <path fill-rule="evenodd" clip-rule="evenodd" d="M27.5777 26.0005C29.7877 26.0005 31.5777 24.2105 31.5777 22.0005C31.5777 19.7905 29.7877 18.0005 27.5777 18.0005C25.3677 18.0005 23.5777 19.7905 23.5777 22.0005C23.5777 24.2105 25.3677 26.0005 27.5777 26.0005ZM27.5777 28.0005C24.7407 28.0005 19.0777 29.4305 19.0777 32.2675V36.0005H36.0777V32.2675C36.0777 29.4295 30.4147 28.0005 27.5777 28.0005Z" fill="#DA4D04"/>
+                                    <path d="M12.5777 22.0005C12.5777 24.2105 10.7877 26.0005 8.57773 26.0005C6.36773 26.0005 4.57773 24.2105 4.57773 22.0005C4.57773 19.7905 6.36773 18.0005 8.57773 18.0005C10.7877 18.0005 12.5777 19.7905 12.5777 22.0005Z" fill="#DA4D04"/>
+                                    <path d="M8.57773 28.0005C5.74073 28.0005 0.0777287 29.4305 0.0777287 32.2675V36.0005H17.0777V32.2675C17.0777 29.4295 11.4147 28.0005 8.57773 28.0005Z" fill="#DA4D04"/>
+                                </svg>                                    
+                            </span>
+                            <span>
+                                Interview
+                            </span>
+                        </h2>
+                    </div>
+                    <div class="text sda">
+                        - Present yourself to interview as agreed.
+                        <br>
+                        - Bring with you some of your best projects if you've got.
+                        <br>
+                        - Places are very limited, so we make a ranking based on the interview, commitment, and motivation of applyers.
+                        <br>
+                        - Relax, give the best of you and just be yourself.
+                    </div>
+                </div>
+                <div class="details d3">
+                    <div class="sda">
+                        <h2 class="subtitle">
+                            <span class="icon">
+                                <svg viewBox="0 0 24 20" fill="none" xmlns="http://www.w3.org/2000/svg">
+                                    <path d="M17.6 4.25L10.53 8.67C10.21 8.87 9.79 8.87 9.47 8.67L2.4 4.25C2.29973 4.19371 2.21192 4.11766 2.14189 4.02645C2.07186 3.93525 2.02106 3.83078 1.99258 3.71937C1.96409 3.60796 1.9585 3.49194 1.97616 3.37831C1.99381 3.26468 2.03434 3.15581 2.09528 3.0583C2.15623 2.96079 2.23632 2.87666 2.33073 2.811C2.42513 2.74533 2.53187 2.69951 2.6445 2.6763C2.75712 2.65309 2.87328 2.65297 2.98595 2.67595C3.09863 2.69893 3.20546 2.74453 3.3 2.81L10 7L16.7 2.81C16.7945 2.74453 16.9014 2.69893 17.014 2.67595C17.1267 2.65297 17.2429 2.65309 17.3555 2.6763C17.4681 2.69951 17.5749 2.74533 17.6693 2.811C17.7637 2.87666 17.8438 2.96079 17.9047 3.0583C17.9657 3.15581 18.0062 3.26468 18.0238 3.37831C18.0415 3.49194 18.0359 3.60796 18.0074 3.71937C17.9789 3.83078 17.9281 3.93525 17.8581 4.02645C17.7881 4.11766 17.7003 4.19371 17.6 4.25Z" fill="#E2FF00"/>
+                                    <path fill-rule="evenodd" clip-rule="evenodd" d="M2 0H18C19.1 0 20 0.9 20 2V11C16 11 15 14.3333 15 16H2C0.9 16 0 15.1 0 14L0.00999999 2C0.00999999 0.9 0.9 0 2 0ZM17.6 4.25L10.53 8.67C10.21 8.87 9.79 8.87 9.47 8.67L2.4 4.25C2.29973 4.19371 2.21192 4.11766 2.14189 4.02645C2.07186 3.93525 2.02106 3.83078 1.99258 3.71937C1.96409 3.60796 1.9585 3.49194 1.97616 3.37831C1.99381 3.26468 2.03434 3.15581 2.09528 3.0583C2.15623 2.96079 2.23632 2.87666 2.33073 2.811C2.42513 2.74533 2.53187 2.69951 2.6445 2.6763C2.75712 2.65309 2.87328 2.65297 2.98595 2.67595C3.09863 2.69893 3.20546 2.74453 3.3 2.81L10 7L16.7 2.81C16.7945 2.74453 16.9014 2.69893 17.014 2.67595C17.1267 2.65297 17.2429 2.65309 17.3555 2.6763C17.4681 2.69951 17.5749 2.74533 17.6693 2.811C17.7637 2.87666 17.8438 2.96079 17.9047 3.0583C17.9657 3.15581 18.0062 3.26468 18.0238 3.37831C18.0415 3.49194 18.0359 3.60796 18.0074 3.71937C17.9789 3.83078 17.9281 3.93525 17.8581 4.02645C17.7881 4.11766 17.7003 4.19371 17.6 4.25Z" fill="#DA4D04"/>
+                                    <path d="M16 16C16 14.6667 16.8 12 20 12C23.2 12 24 14.6667 24 16C24 17.3333 23.2 20 20 20C16.8 20 16 17.3333 16 16Z" fill="#E2FF00"/>
+                                </svg>                                                               
+                            </span>
+                            <span>
+                                Response
+                            </span>
+                        </h2>
+                    </div>
+                    <div class="text sda">
+                        - After a few days, you will receive by email the final response of your application.
+                        <br>
+                        - If you're application got rejected, it's okay, you will still be part of our community, and you will have more chances of acceptance in next registrations insha-allah.
+                        <br>
+                        - If you got accepted, WELCOME TO THE FAMILY, and be ready for an unforgetable experience with us !
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <div id="faq">
+            <div class="sda">
+                <h2>
+                    <span class="title prpl-clr">FAQ</span>
+                    <span class="title">s</span>
+                </h2>
+            </div>
+            <div id="questions">
+                <div class="question sda">
+                    <details class="text">
+                        <summary class="subtitle">
+                            When Will The <span class="orgn-clr">Registrations</span> Be <span class="prpl-clr">Opened</span> ?
+                        </summary>
+                        Registrations are opened form once to twice a year, usually in the beginning of the academic year and/or in the second semester of the academic year.
+                    </details>
+                </div>
+                <div class="question sda">
+                    <details class="text">
+                        <summary class="subtitle">
+                            Can I <span class="orgn-clr">Join</span> The Club Even If I'm <span class="prpl-clr">Not A Computer Science Student</span> ?
+                        </summary>
+                        Yes, you can, students of any field or domain can join the club.
+                    </details>
+                </div>
+                <div class="question sda">
+                    <details class="text">
+                        <summary class="subtitle">
+                            Can <span class="orgn-clr">Students</span> From <span class="prpl-clr">Other University</span> Join The Club ?
+                        </summary>
+                        Of corse, students from across Algeria can join us, algerians or foreigns.
+                    </details>
+                </div>
+                <div class="question sda">
+                    <details class="text">
+                        <summary class="subtitle">
+                           <span class="orgn-clr">Where Is</span> Your <span class="prpl-clr">Local (HQ)</span> ?
+                        </summary>
+                        Our Head-Quarters (Local) is situated in the Faculty of Sciences of University of Algiers 1 in Algiers Center in Algeria, precisely in the Math Building 5th floor, you can visit us everyday (except friday) from 09:00 to 17:00.
+                    </details>
+                </div>
+            </div>
+        </div>
+
     </main>
     
     <footer>

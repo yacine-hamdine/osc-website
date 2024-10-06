@@ -144,6 +144,7 @@ h2{
     justify-content: space-around;
     align-items: center;
     gap: 20px;
+    max-width: 100vw;
 }
 
 #departments .department .sub-departments .sub-department{
@@ -157,14 +158,37 @@ h2{
     -webkit-backdrop-filter: var(--filter-glass);
     border-radius: 20px;
     width: 90%;
+    max-width: 1000px;
     padding: 20px 0;
 }
 
 #departments .department .sub-departments .sub-department .team{
     display: flex;
-    flex-wrap: wrap;
-    justify-content: center;
+    flex-direction: row;
+    overflow-x: auto;
+    gap: 100px;
+    padding: 0 55px;
+    width: 100%;
+    max-width: 100vw;
+    justify-content: space-around;
     align-items: center;
+}
+
+#departments .department .sub-departments .sub-department .team::-webkit-scrollbar{
+    height: 10px;
+    background-color: #ffffff;
+    border-radius: 10px;
+}
+
+#departments .department .sub-departments .sub-department .team::-webkit-scrollbar-track{
+    background: #ffffff;
+    border-radius: 10px;
+}
+
+#departments .department .sub-departments .sub-department .team::-webkit-scrollbar-thumb{
+    background-color: var(--fg-prpl); /* Scrollbar color */
+    border-radius: 10px;     /* Make scrollbar rounded */
+    border: 2px solid #ffffff; /* Padding around the thumb */
 }
 
 #departments .department .sub-departments .sub-department .team .member{

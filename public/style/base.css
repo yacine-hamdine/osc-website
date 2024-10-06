@@ -46,7 +46,7 @@ a{
     max-width: 260px;
 }
 
-input, .main-btn, .secondary-btn{
+input, .main-btn, .secondary-btn, select{
     border: none;
     border-radius: 50px;
     min-width: 100px;
@@ -57,7 +57,7 @@ input, .main-btn, .secondary-btn{
     justify-content: center;
 }
 
-input{
+input, select{
     padding: 7px 15px;
 }
 

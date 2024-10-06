@@ -1,0 +1,48 @@
+main{
+    width: 100%;
+}
+
+main > div:not(main > div:first-of-type){
+    margin: 50px 0;
+}
+
+h2{
+    text-align: center;
+    word-break: break-word;
+    margin: 0 10px;
+}
+
+#title{
+    position: relative;
+    overflow: hidden;
+}
+
+#title:before{
+    content: '';
+    position: absolute;
+    top: 0;
+    left: -150%;
+    width: 150%;
+    height: 100%;
+    background: linear-gradient(90deg, transparent 0%, rgba(65, 32, 90, 0.7) 50%, transparent 100%);
+    animation: shimmer 2s infinite alternate;
+    z-index: -1;
+}
+
+@keyframes shimmer{
+    0%{
+        transform: translateX(-100%);
+    }
+    100%{
+        transform: translateX(100%);
+    }
+}
+
+input:invalid:not(:placeholder-shown){
+    border: 2px solid red;
+}
+
+fieldset{
+    border: none;
+}
+

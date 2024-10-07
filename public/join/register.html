@@ -6,7 +6,7 @@
     <title>Register - Open Source Club</title>
     <meta property="og:title" content="Register - Open Source Club">
     <meta property="og:description" content="Register to Join Open Source Club, , fill the form, attend the interview, check our response on your mail inbox.">
-    <meta property="og:url" content="https://opensourceclub-univ-alger1.dz/register">
+    <meta property="og:url" content="https://opensourceclub-univ-alger1.dz/join/register">
     <meta property="og:image" content="../assets/images/og-img.png">
     <meta name="description" content="Register to Join Open Source Club, , fill the form, attend the interview, check our response on your mail inbox.">
     <meta name="author" content="Feriel Ahmed Bacha, Abderraouf Chekroun, Ryane Saada Afnoukh, Yacine Hamdine, Abderrahman Ben Rabah, Kaouther Hamla, Akram Samir Ounis, Aymen Chedouba">
@@ -15,6 +15,7 @@
     <link rel="stylesheet" type="text/css" href="../style/base.css">
     <link rel="stylesheet" type="text/css" href="../style/register.css">
     <script src="../style/menu.js" defer></script>
+    <script type="module" src="../sys/register.bundle.js"></script>
 </head>
 <body>
     <header>
@@ -61,19 +62,22 @@
     </header>
 
     <main>
-        <div id="form">
+        <div id="form-container">
             <div id="title">
                 <h2>
                     <span class="title prpl-clr">REGISTER</span>
                     <span class="title">NOW !</span>
                 </h2>
             </div>
-            <div>
+            <div id="form">
                 <form>
-                    <fieldset>
+                    <fieldset id="personal-fieldset">
 
-                        <legend>
-                            <h3 class="subtitle">Personal Informations</h3>
+                        <legend class="sda">
+                            <h3>
+                                <span class="subtitle orgn-clr">Personal</span>
+                                <span class="subtitle">Informations</span>
+                            </h3>
                         </legend>
 
                         <label for="first-name">First Name</label>
@@ -93,10 +97,13 @@
 
                     </fieldset>
 
-                    <fieldset>
+                    <fieldset id="academic-fieldset">
 
-                        <legend>
-                            <h3 class="subtitle">Academic Informations</h3>
+                        <legend class="sda">
+                            <h3>
+                                <span class="subtitle orgn-clr">Academic</span>
+                                <span class="subtitle">Informations</span>
+                            </h3>
                         </legend>
 
                         <label for="university">University</label>
@@ -106,7 +113,7 @@
                         <input type="text" name="speciality" id="speciality" placeholder="Field/Domain" minlength="3" required value="Computer Science">
 
                         <label for="level">Level</label>
-                        <select name="level" id="level">
+                        <select name="level" id="level" required>
                             <optgroup label="License">
                                 <option value="L1" selected="selected">1st Year (L1)</option>
                                 <option value="L2">2nd Year (L2)</option>
@@ -126,13 +133,41 @@
 
                     </fieldset>
 
-                    <fieldset>
+                    <fieldset id="social-fieldset">
 
-                        <legend>
-                            <h3 class="subtitle">Experience (Optional)</h3>
+                        <legend class="sda">
+                            <h3>
+                                <span class="subtitle orgn-clr">Social Media & Portfolio</span>
+                                <span class="subtitle">Links</span>
+                            </h3>
                         </legend>
 
-                        <label>Have You Ever Been A Member Of A Club Or Organization ?</label>
+                        <label for="discord-id">Discord ID</label>
+                        <input type="text" name="discord-id" id="discord-id" placeholder="@username" minlength="1" maxlength="30" required value="@yacine.mee">
+
+                        <label for="instagram-id">Instagram ID <span class="prpl-clr">(Optional)</span></label>
+                        <input type="text" name="instagram-id" id="instagram-id" placeholder="@username" minlength="1" maxlength="30" value="@yacine.hmdn">
+
+                        <label for="linkedin-link">LinkedIn Link <span class="prpl-clr">(Optional)</span></label>
+                        <input type="text" name="linkedin-link" id="linkedin-link" placeholder="https://linkedin.com/in/username" minlength="1" maxlength="100" value="https://linkedin.com/in/yacine-hamdine">
+
+                        <label for="github-link">Github Link <span class="prpl-clr">(Optional)</span></label>
+                        <input type="text" name="github-link" id="github-link" placeholder="https://github.com/username" minlength="1" maxlength="150" value="https://github.com/yacine-hamdine">
+
+                        <label for="portfolio-link">Portfolio Link <span class="prpl-clr">(Optional)</span></label>
+                        <input type="text" name="portfolio-link" id="portfolio-link" placeholder="https://example.com" minlength="1" maxlength="200" value="https://example.com">
+
+                    </fieldset>
+
+                    <fieldset id="experience-fieldset">
+
+                        <legend class="sda">
+                            <h3>
+                                <span class="subtitle orgn-clr">Experience</span>
+                            </h3>
+                        </legend>
+
+                        <label>Have You Ever Been A Member Of A Club Or Organization ? <span class="prpl-clr">(Optional)</span></label>
                         <div id="exp">
                             <div class="opt">
                                 <div class="radio">
@@ -152,11 +187,51 @@
                             </div>
                         </div>
                         
-                        <label for="has-exp">Describe Your Experience :"></label>
-                        
+                        <label for="has-exp">If Yes, Describe Your Experience <span class="prpl-clr">(Optional)</span></label>
+                        <textarea name="exp" id="has-exp" rows="3" placeholder="Describe Your Roles and Responsibilities"></textarea>
+
+                        <label for="has-exp">What Are Your Computer Science Skills ? <span class="prpl-clr">(Optional)</span></label>
+                        <textarea name="exp" id="has-exp" rows="3" placeholder="e.g. Programming Languages, Tools, Technologies..."></textarea>
+
+                        <label for="has-exp">What Are Your Other Skills ? <span class="prpl-clr">(Optional)</span></label>
+                        <textarea name="exp" id="has-exp" rows="3" placeholder="e.g. soft skills, deisgn, public speaking..."></textarea>
+
 
                     </fieldset>
                     
+                    <fieldset id="membership-fieldset">
+
+                        <legend class="sda">
+                            <h3>
+                                <span class="subtitle orgn-clr">Membership</span>
+                            </h3>
+                        </legend>
+
+                        <label for="sub-dep">Which Sub-Department Are You Most Interested In ?</label>
+                        <select name="sub-dep" id="sub-dep" required>
+                            <optgroup label="Community Management">
+                                <option value="social-media" selected="selected">Social Media</option>
+                                <option value="design">Design</option>
+                            </optgroup>
+                            <optgroup label="Relations">
+                                <option value="human-resources">Human Resources</option>
+                                <option value="external-relations">External Relations</option>
+                            </optgroup>
+                            <optgroup label="Projects">
+                                <option value="development">Development</option>
+                                <option value="events">Events</option>
+                            </optgroup>
+                        </select>
+
+                        <label for="why">Why Do You Want To Join Open Source Club ?</label>
+                        <textarea name="why" id="why" rows="3" placeholder="Motivations..." required>I wanna meet more girls</textarea>
+
+                    </fieldset>
+
+                    <fieldset id="submit-fieldset">
+                        <button type="submit">Register</button>
+                    </fieldset>
+
                 </form>
             </div>
         </div>

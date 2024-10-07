@@ -61,6 +61,18 @@ input, select{
     padding: 7px 15px;
 }
 
+textarea{
+    border: none;
+    border-radius: 20px;
+    min-width: 100px;
+    width: auto;
+    display: flex;
+    flex-direction: row;
+    align-items: center;
+    justify-content: center;
+    padding: 7px 10px;
+}
+
 .main-btn, .secondary-btn{
     padding: 5px 40px;
 }

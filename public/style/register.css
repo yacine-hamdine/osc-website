@@ -42,7 +42,164 @@ input:invalid:not(:placeholder-shown){
     border: 2px solid red;
 }
 
-fieldset{
-    border: none;
+#form-container{
+    display: flex;
+    flex-direction: column;
+    justify-content: space-around;
+    align-items: center;
+    gap: 30px;
+    max-width: 100vw;
+    margin-bottom: 50px;
 }
 
+#title{
+    width: 100%;
+}
+
+#form{
+    width: 95%;
+    max-width: 1200px;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+}
+
+#form form{
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    grid-template-areas: "personal academic" "social experience" "membership membership" "submit submit";
+    gap: 20px;
+    width: 100%;
+}
+
+#form form #personal-fieldset{
+    grid-area: personal;
+}
+
+#form form #academic-fieldset{
+    grid-area: academic;
+}
+
+#form form #social-fieldset{
+    grid-area: social;
+}
+
+#form form #experience-fieldset{
+    grid-area: experience;
+}
+
+#form form #membership-fieldset{
+    grid-area: membership;
+}
+
+#form form #submit-fieldset{
+    grid-area: submit;
+}
+
+fieldset{
+    border: none;
+    background: var(--bg-glass);
+    box-shadow: var(--shdw-glass);
+    backdrop-filter: var(--filter-glass);
+    -webkit-backdrop-filter: var(--filter-glass);
+    border-radius: 20px;
+    padding: 15px 20px;
+    width: 100%;
+}
+
+fieldset > *{
+    width: 100% !important;
+    max-width: 80vw !important;
+}
+
+fieldset > input, fieldset > select, fieldset > textarea{
+    margin: 10px 0 20px 0;
+}
+
+#exp{
+    display: flex;
+    flex-direction: row;
+    justify-content: space-around;
+    align-items: center;
+    gap: 20px;
+    margin: 20px 0 10px 0;
+}
+
+#exp .opt{
+    display: flex;
+    flex-direction: row;
+    justify-content: start;
+    align-items: center;
+    cursor: pointer;
+    background: var(--bg-glass);
+    box-shadow: var(--shdw-glass);
+    backdrop-filter: var(--filter-glass);
+    -webkit-backdrop-filter: var(--filter-glass);
+    border-radius: 20px;
+    padding: 3px 7px;
+    width: 100%;
+}
+
+#submit-fieldset button{
+    width: 100%;
+    height: 40px;
+    border: none;
+    outline: none;
+    color: #fff;
+    background: var(--fg-orng);
+    cursor: pointer;
+    position: relative;
+    z-index: 0;
+    border-radius: 50px;
+    padding: 7px 50px;
+}
+
+#submit-fieldset button:before{
+    content: '';
+    background: linear-gradient(45deg, #DA4D04, #AE92C2, #E2FF00);
+    position: absolute;
+    top: -2px;
+    left: -2px;
+    background-size: 400%;
+    z-index: -1;
+    filter: blur(5px);
+    width: calc(100% + 4px);
+    height: calc(100% + 4px);
+    animation: glowing 20s linear infinite;
+    opacity: 1; /* Set to 1 to make it visible permanently */
+    border-radius: 50px;
+}
+
+#submit-fieldset button:after{
+    z-index: -1;
+    content: '';
+    position: absolute;
+    width: 100%;
+    height: 100%;
+    background: var(--fg-orng);
+    left: 0;
+    top: 0;
+    border-radius: 50px;
+}
+
+@keyframes glowing{
+    0% { background-position: 0 0; }
+    50% { background-position: 400% 0; }
+    100% { background-position: 0 0; }
+}
+
+@media screen and (min-width: 50px) and (max-width: 767px){
+    /* Mobile */
+
+    #form form{
+        grid-template-columns: 1fr;
+        grid-template-areas: "personal" "academic" "social" "experience" "membership" "submit";
+    }
+
+    #exp{
+        flex-direction: column;
+        justify-content: start;
+        align-items: start;
+        gap: 10px;
+    }
+}

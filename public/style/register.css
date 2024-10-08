@@ -1,5 +1,6 @@
 main{
     width: 100%;
+    min-height: 60vh;
 }
 
 main > div:not(main > div:first-of-type){
@@ -109,7 +110,7 @@ fieldset{
 
 fieldset > *{
     width: 100% !important;
-    max-width: 80vw !important;
+    max-width: calc(100vw - 40px) !important;
 }
 
 fieldset > input, fieldset > select, fieldset > textarea{

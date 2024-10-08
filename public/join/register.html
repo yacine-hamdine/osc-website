@@ -81,19 +81,19 @@
                         </legend>
 
                         <label for="first-name">First Name</label>
-                        <input type="text" name="first-name" id="first-name" placeholder="First Name" pattern="[a-zA-Z]*" minlength="3" maxlength="30" required value="yacine">
+                        <input type="text" name="first-name" id="first-name" placeholder="First Name" pattern="[a-zA-Z\s]*" minlength="3" maxlength="30" required>
 
                         <label for="last-name">Last Name</label>
-                        <input type="text" name="last-name" id="last-name" placeholder="Last Name" pattern="[a-zA-Z]*" minlength="3" maxlength="30" required value="hamdine">
+                        <input type="text" name="last-name" id="last-name" placeholder="Last Name" pattern="[a-zA-Z\s]*" minlength="3" maxlength="30" required>
 
                         <label for="date-of-birth">Date of Birth</label>
-                        <input type="date" name="date-of-birth" id="date-of-birth" placeholder="Date of Birth" required value="2003-09-03">
+                        <input type="date" name="date-of-birth" id="date-of-birth" placeholder="Date of Birth" required>
 
                         <label for="email">Email</label>
-                        <input type="tel" name="email" id="email" placeholder="Email" required value="yacinehamdine@gmail.com">
+                        <input type="tel" name="email" id="email" placeholder="Email" required>
 
                         <label for="phone-number">Phone Number</label>
-                        <input type="tel" name="phone-number" id="phone-number" placeholder="Phone Number" pattern="[0-9+]*" inputmode="numeric" minlength="10" maxlength="18" required value="+213796845911">
+                        <input type="tel" name="phone-number" id="phone-number" placeholder="Phone Number" pattern="[0-9+-()\s]*" inputmode="numeric" minlength="10" maxlength="18" required>
 
                     </fieldset>
 
@@ -107,10 +107,10 @@
                         </legend>
 
                         <label for="university">University</label>
-                        <input type="text" name="university" id="university" placeholder="University" minlength="3" required value="University of Algiers 1">
+                        <input type="text" name="university" id="university" placeholder="University" minlength="3" maxlength="40" required>
 
                         <label for="speciality">Speciality</label>
-                        <input type="text" name="speciality" id="speciality" placeholder="Field/Domain" minlength="3" required value="Computer Science">
+                        <input type="text" name="speciality" id="speciality" placeholder="Field/Domain" minlength="3" maxlength="35" required>
 
                         <label for="level">Level</label>
                         <select name="level" id="level" required>
@@ -129,7 +129,7 @@
                         </select>
 
                         <label for="matricule">Matricule</label>
-                        <input type="number" name="matricule" id="matricule" placeholder="Student Matricule" min="101011111111" max="252599999999" required value="212131093543">
+                        <input type="text" name="matricule" id="matricule" placeholder="Student Matricule" minlength="12" maxlength="20" required>
 
                     </fieldset>
 
@@ -143,19 +143,19 @@
                         </legend>
 
                         <label for="discord-id">Discord ID</label>
-                        <input type="text" name="discord-id" id="discord-id" placeholder="@username" minlength="1" maxlength="30" required value="@yacine.mee">
+                        <input type="text" name="discord-id" id="discord-id" placeholder="@username" minlength="1" maxlength="30" required>
 
                         <label for="instagram-id">Instagram ID <span class="prpl-clr">(Optional)</span></label>
-                        <input type="text" name="instagram-id" id="instagram-id" placeholder="@username" minlength="1" maxlength="30" value="@yacine.hmdn">
+                        <input type="text" name="instagram-id" id="instagram-id" placeholder="@username" minlength="1" maxlength="30">
 
                         <label for="linkedin-link">LinkedIn Link <span class="prpl-clr">(Optional)</span></label>
-                        <input type="text" name="linkedin-link" id="linkedin-link" placeholder="https://linkedin.com/in/username" minlength="1" maxlength="100" value="https://linkedin.com/in/yacine-hamdine">
+                        <input type="text" name="linkedin-link" id="linkedin-link" placeholder="https://linkedin.com/in/username" minlength="1" maxlength="100">
 
                         <label for="github-link">Github Link <span class="prpl-clr">(Optional)</span></label>
-                        <input type="text" name="github-link" id="github-link" placeholder="https://github.com/username" minlength="1" maxlength="150" value="https://github.com/yacine-hamdine">
+                        <input type="text" name="github-link" id="github-link" placeholder="https://github.com/username" minlength="1" maxlength="150">
 
                         <label for="portfolio-link">Portfolio Link <span class="prpl-clr">(Optional)</span></label>
-                        <input type="text" name="portfolio-link" id="portfolio-link" placeholder="https://example.com" minlength="1" maxlength="200" value="https://example.com">
+                        <input type="text" name="portfolio-link" id="portfolio-link" placeholder="https://example.com" minlength="1" maxlength="200" >
 
                     </fieldset>
 
@@ -188,13 +188,13 @@
                         </div>
                         
                         <label for="has-exp">If Yes, Describe Your Experience <span class="prpl-clr">(Optional)</span></label>
-                        <textarea name="exp" id="has-exp" rows="3" placeholder="Describe Your Roles and Responsibilities"></textarea>
+                        <textarea name="exp" id="has-exp" rows="3" maxlength="200" placeholder="Describe Your Roles and Responsibilities"></textarea>
 
                         <label for="has-exp">What Are Your Computer Science Skills ? <span class="prpl-clr">(Optional)</span></label>
-                        <textarea name="exp" id="has-exp" rows="3" placeholder="e.g. Programming Languages, Tools, Technologies..."></textarea>
+                        <textarea name="exp" id="has-exp" rows="3" maxlength="200" placeholder="e.g. Programming Languages, Tools, Technologies..."></textarea>
 
                         <label for="has-exp">What Are Your Other Skills ? <span class="prpl-clr">(Optional)</span></label>
-                        <textarea name="exp" id="has-exp" rows="3" placeholder="e.g. soft skills, deisgn, public speaking..."></textarea>
+                        <textarea name="exp" id="has-exp" rows="3" maxlength="200" placeholder="e.g. soft skills, deisgn, public speaking..."></textarea>
 
 
                     </fieldset>
@@ -224,7 +224,7 @@
                         </select>
 
                         <label for="why">Why Do You Want To Join Open Source Club ?</label>
-                        <textarea name="why" id="why" rows="3" placeholder="Motivations..." required>I wanna meet more girls</textarea>
+                        <textarea name="why" id="why" rows="3" placeholder="Motivations..." required></textarea>
 
                     </fieldset>
 
@@ -244,7 +244,7 @@
                     ABOUT
                 </div>
                 <div class="text">
-                    <span class="orgn-clr"><b>Open Source Club</b></span> was founded on <span class="prpl-clr">September 2022</span> by first-year computer science students from the Faculty of Science of <span class="prpl-clr">University of Algiers 1</span>, and it's <span class="prpl-clr">the first</span> established 100% <span class="prlp-clr">computer science</span> and tech focused <span class="prpl-clr">club in the university</span>. 
+                    <span class="orgn-clr"><b>Open Source Club</b></span> was founded on <span class="prpl-clr">September 2022</span> by first-year computer science students from the Faculty of Sciences of <span class="prpl-clr">University of Algiers 1</span>, and it's <span class="prpl-clr">the first</span> established 100% <span class="prlp-clr">computer science</span> and tech focused <span class="prpl-clr">club in the university</span>. 
                 </div>
             </div>
             <div id="contact">

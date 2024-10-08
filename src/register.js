@@ -15,9 +15,31 @@ async function signIn(){
     }
 }
 
+const inputsLimits = {
+    firstName: 30,
+    lastName: 30,
+    email: 50,
+    phoneNumber: 18,
+    university: 40,
+    speciality: 35,
+    matricule: 20,
+    discordId: 30,
+    instagramId: 30,
+    linkedinLink: 100,
+    githubLink: 150,
+    portfolioLink: 200,
+    exp: 200,
+    csSkills: 200,
+    otherSkills: 200,
+    motivations: 300
+}
+
 function sanitize(data){
     const sanitizedData = {};
     for(let field in data){
+        if(inputsLimits[field] && data[field].length > inputsLimits[field]){
+            data[field] = data[field].substring(0, inputsLimits[field]);
+        }
         if(data[field]){
             sanitizedData[field] = data[field]
                 .replace(/</g, "&lt;") // Escape < 

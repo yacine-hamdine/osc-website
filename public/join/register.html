@@ -90,7 +90,7 @@
                         <input type="date" name="date-of-birth" id="date-of-birth" placeholder="Date of Birth" required>
 
                         <label for="email">Email</label>
-                        <input type="tel" name="email" id="email" placeholder="Email" required>
+                        <input type="tel" name="email" id="email" placeholder="Email" maxlength="50" required>
 
                         <label for="phone-number">Phone Number</label>
                         <input type="tel" name="phone-number" id="phone-number" placeholder="Phone Number" pattern="[0-9+-()\s]*" inputmode="numeric" minlength="10" maxlength="18" required>
@@ -149,13 +149,13 @@
                         <input type="text" name="instagram-id" id="instagram-id" placeholder="@username" minlength="1" maxlength="30">
 
                         <label for="linkedin-link">LinkedIn Link <span class="prpl-clr">(Optional)</span></label>
-                        <input type="text" name="linkedin-link" id="linkedin-link" placeholder="https://linkedin.com/in/username" minlength="1" maxlength="100">
+                        <input type="url" name="linkedin-link" id="linkedin-link" placeholder="https://linkedin.com/in/username" minlength="1" maxlength="100">
 
                         <label for="github-link">Github Link <span class="prpl-clr">(Optional)</span></label>
-                        <input type="text" name="github-link" id="github-link" placeholder="https://github.com/username" minlength="1" maxlength="150">
+                        <input type="url" name="github-link" id="github-link" placeholder="https://github.com/username" minlength="1" maxlength="150">
 
                         <label for="portfolio-link">Portfolio Link <span class="prpl-clr">(Optional)</span></label>
-                        <input type="text" name="portfolio-link" id="portfolio-link" placeholder="https://example.com" minlength="1" maxlength="200" >
+                        <input type="url" name="portfolio-link" id="portfolio-link" placeholder="https://example.com" minlength="1" maxlength="200" >
 
                     </fieldset>
 
@@ -190,11 +190,11 @@
                         <label for="has-exp">If Yes, Describe Your Experience <span class="prpl-clr">(Optional)</span></label>
                         <textarea name="exp" id="has-exp" rows="3" maxlength="200" placeholder="Describe Your Roles and Responsibilities"></textarea>
 
-                        <label for="has-exp">What Are Your Computer Science Skills ? <span class="prpl-clr">(Optional)</span></label>
-                        <textarea name="exp" id="has-exp" rows="3" maxlength="200" placeholder="e.g. Programming Languages, Tools, Technologies..."></textarea>
+                        <label for="cs-skills">What Are Your Computer Science Skills ? <span class="prpl-clr">(Optional)</span></label>
+                        <textarea name="cs-skills" id="cs-skills" rows="3" maxlength="200" placeholder="e.g. Programming Languages, Tools, Technologies..."></textarea>
 
-                        <label for="has-exp">What Are Your Other Skills ? <span class="prpl-clr">(Optional)</span></label>
-                        <textarea name="exp" id="has-exp" rows="3" maxlength="200" placeholder="e.g. soft skills, deisgn, public speaking..."></textarea>
+                        <label for="other-skills">What Are Your Other Skills ? <span class="prpl-clr">(Optional)</span></label>
+                        <textarea name="other-skills" id="other-skills" rows="3" maxlength="200" placeholder="e.g. soft skills, deisgn, public speaking..."></textarea>
 
 
                     </fieldset>
@@ -223,8 +223,8 @@
                             </optgroup>
                         </select>
 
-                        <label for="why">Why Do You Want To Join Open Source Club ?</label>
-                        <textarea name="why" id="why" rows="3" placeholder="Motivations..." required></textarea>
+                        <label for="motivations">Why Do You Want To Join Open Source Club ?</label>
+                        <textarea name="motivations" id="motivations" rows="3" minlength="1" maxlength="300" placeholder="Motivations..." required></textarea>
 
                     </fieldset>
 

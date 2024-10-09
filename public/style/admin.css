@@ -93,6 +93,10 @@ form > *{
     background-color: var(--fg-prpl);
 }
 
+#logOut{
+    display: none;
+}
+
 @media screen and (min-width: 50px) and (max-width: 767px){
     #logOutBtn{
         padding: 3px 6px;

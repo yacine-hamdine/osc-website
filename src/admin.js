@@ -26,8 +26,8 @@ const dashboard = document.querySelector("#dashboard");
 
 async function launch(user){
     try{
-
-        fetch(`./dashboard.html`)
+        document.querySelector("#logOut").style.display = "inline-block";
+        fetch(`/admin/dashboard.html`)
         .then(response => response.text())
         .then(html => {
             // Load Dashboard
@@ -58,6 +58,7 @@ async function logout(){
         .then(() => {
             dashboard.innerHTML = "";
             authPanel.style.display = "flex";
+            document.querySelector("#logOut").style.display = "none";
         })
         .catch((error) => {
             alert(error);

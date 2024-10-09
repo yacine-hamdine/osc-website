@@ -3,7 +3,8 @@ const path = require('path');
 module.exports = {
     entry: {
       home: './src/newsletter.js',
-      register: './src/register.js'
+      register: './src/register.js',
+      admin: './src/admin.js'
     },
     output: {
       filename: '[name].bundle.js',

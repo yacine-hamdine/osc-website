@@ -1,0 +1,100 @@
+h1, h2{
+    text-align: center;
+}
+
+form > *{
+    margin: 10px 5px;
+    width: 100% !important;
+}
+
+#dashboard{
+    display: flex;
+    flex-direction: column;
+    justify-content: space-around;
+    align-items: center;
+}
+
+#dashboard > div{
+    display: flex;
+    flex-direction: column;
+    justify-content: space-around;
+    align-items: center;
+    gap: 15px;
+}
+
+#applyers-table{
+    max-width: 100vw;
+    padding: 0 10px;
+    overflow-x: auto;
+}
+
+#applyers-table::-webkit-scrollbar{
+    height: 10px;
+    background-color: #ffffff;
+    border-radius: 10px;
+}
+
+#applyers-table::-webkit-scrollbar-track{
+    background: #ffffff;
+    border-radius: 10px;
+}
+
+#applyers-table::-webkit-scrollbar-thumb{
+    background-color: var(--fg-prpl); /* Scrollbar color */
+    border-radius: 10px;     /* Make scrollbar rounded */
+    border: 2px solid #ffffff; /* Padding around the thumb */
+}
+
+#applyers-table table{
+    width: auto;
+    border-collapse: separate; /* Allows spacing between borders */
+    border-spacing: 0; /* Ensures no extra space between cells */
+    border-radius: 20px;
+}
+
+#applyers-table table tr:first-of-type th:first-of-type{
+    border-top-left-radius: 20px;
+}
+
+#applyers-table table tr:first-of-type th:last-of-type{
+    border-top-right-radius: 20px;
+}
+
+#applyers-table table tr:last-of-type td:first-of-type{
+    border-bottom-left-radius: 20px;
+}
+
+#applyers-table table tr:last-of-type td:last-of-type{
+    border-bottom-right-radius: 20px;
+}
+
+#applyers-table table th, #applyers-table table td{
+    padding: 5px 10px;
+    text-align: center;
+    border-top: 1px solid #ffffff;
+    border-bottom: 1px solid #ffffff;
+    max-height: 10px !important;
+    overflow-y: auto;
+}
+
+#applyers-table table tr td div{
+    max-width: max-content;
+    height: 10%;
+    max-height: 70px !important;
+    overflow-y: auto;
+}
+
+#applyers-table table th:not(:first-of-type), 
+#applyers-table table td:not(:first-of-type) {
+    border-left: 1px solid #ffffff; /* Keep internal vertical borders */
+}
+
+#applyers-table table th{
+    background-color: var(--fg-prpl);
+}
+
+@media screen and (min-width: 50px) and (max-width: 767px){
+    #logOutBtn{
+        padding: 3px 6px;
+    }
+}

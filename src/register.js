@@ -34,11 +34,11 @@ const inputsLimits = {
     motivations: 300
 }
 
-function sanitize(data){
+async function sanitize(data){
     const sanitizedData = {};
     for(let field in data){
         if(inputsLimits[field] && data[field].length > inputsLimits[field]){
-            data[field] = data[field].substring(0, inputsLimits[field]);
+            data[field] = data[field].substring(0, inputsLimits[field]);  
         }
         if(data[field]){
             sanitizedData[field] = data[field]
@@ -54,12 +54,6 @@ function sanitize(data){
 
 async function register(data){
 
-    const connect = await signIn();
-
-    if(!connect){
-        return `Error Connecting User. Try Again Later`;
-    }
-    console.log(connect.uid);
     const db = getFirestore(app);
     const applyers = collection(db, "applyers");
 
@@ -77,10 +71,17 @@ async function register(data){
 
     // If the email doesn't exist, add a new document
     try{
+        // Sign in user anonymously
+        const connect = await signIn();
+
+        if(!connect){
+            return `Error Connecting User. Try Again Later`;
+        }
+
         const docRef = doc(db, "applyers", connect.uid);
         await setDoc(docRef, user); // Write the data to the document
         // Edit UI
-        form.innerHTML = '<div><h2 style="width: 100%;"><span class="title">REGISTRATION</span> <span class="title prpl-clr">SUCCESSFUL</span> <span class="title orgn-clr">!</span></h2><h2 class="subtitle">You will receive an email from us in next days insha-allah.</h2></div><div style="max-width: 100%;"><img src="../assets/illustrations/success.svg" style="width: 100%;" alt="success"></div>';
+        form.innerHTML = '<div><h2 style="width: 100%;"><span class="subtitle">REGISTRATION</span> <span class="subtitle prpl-clr">SUCCESSFUL</span> <span class="subtitle orgn-clr">!</span></h2><h2 class="text">You will receive an email from us in next days insha-allah.</h2></div><div style="max-width: 100%;"><img src="../assets/illustrations/success.svg" style="width: 100%;" alt="success"></div>';
         
         // Sign out the current anonymous user
         signOut(auth).then(() => {

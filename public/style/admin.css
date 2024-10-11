@@ -7,6 +7,24 @@ form > *{
     width: 100% !important;
 }
 
+::-webkit-scrollbar{
+    width: 10px;
+    height: 10px;
+    background-color: #ffffff;
+    border-radius: 10px;
+}
+
+::-webkit-scrollbar-track{
+    background: #ffffff;
+    border-radius: 10px;
+}
+
+::-webkit-scrollbar-thumb{
+    background-color: var(--fg-prpl); /* Scrollbar color */
+    border-radius: 10px;     /* Make scrollbar rounded */
+    border: 2px solid #ffffff; /* Padding around the thumb */
+}
+
 #dashboard{
     display: flex;
     flex-direction: column;
@@ -27,24 +45,6 @@ form > *{
     padding: 0 10px;
     overflow-x: auto;
     visibility: hidden;
-}
-
-::-webkit-scrollbar{
-    width: 10px;
-    height: 10px;
-    background-color: #ffffff;
-    border-radius: 10px;
-}
-
-::-webkit-scrollbar-track{
-    background: #ffffff;
-    border-radius: 10px;
-}
-
-::-webkit-scrollbar-thumb{
-    background-color: var(--fg-prpl); /* Scrollbar color */
-    border-radius: 10px;     /* Make scrollbar rounded */
-    border: 2px solid #ffffff; /* Padding around the thumb */
 }
 
 #applyers-table table{

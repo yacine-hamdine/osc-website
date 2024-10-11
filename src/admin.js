@@ -148,7 +148,7 @@ async function showTable(collectionName){
         `; 
 
         let tr = document.createElement("tr");
-        document.querySelector(`#${collectionName}-table table`).appendChild(tr);
+        document.querySelector(`#${collectionName}-table table tbody`).appendChild(tr);
         tr.innerHTML = row;
     }
 

@@ -82,7 +82,8 @@ async function register(data){
         await setDoc(docRef, user); // Write the data to the document
         // Edit UI
         form.innerHTML = '<div><h2 style="width: 100%;"><span class="subtitle">REGISTRATION</span> <span class="subtitle prpl-clr">SUCCESSFUL</span> <span class="subtitle orgn-clr">!</span></h2><h2 class="text">You will receive an email from us in next days insha-allah.</h2></div><div style="max-width: 100%;"><img src="../assets/illustrations/success.svg" style="width: 100%;" alt="success"></div>';
-        
+        window.scrollTo({ top: 0, left: 0, behavior: "smooth" });
+
         // Sign out the current anonymous user
         signOut(auth).then(() => {
             console.log("User signed out successfully.");

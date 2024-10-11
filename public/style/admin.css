@@ -23,7 +23,7 @@ form > *{
 }
 
 #applyers-table{
-    max-width: 100vw;
+    max-width: 99vw;
     padding: 0 10px;
     overflow-x: auto;
     visibility: hidden;

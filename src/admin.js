@@ -123,12 +123,12 @@ async function showTable(collectionName){
 
         let row = `
             <tr>
-                <td><div>${id}</div></td>
+                <td><div class="showData secondary-btn">${id}</div></td>
                 <td><div>${record["first-name"]}</div></td>
                 <td><div>${record["last-name"]}</div></td>
                 <td><div>${record["date-of-birth"]}</div></td>
-                <td><div>${record["email"]}</div></td>
-                <td><div>${record["phone-number"]}</div></td>
+                <td><div><a href="mailto:${record["email"]}" target="_blank" class="link prpl-clr">${record["email"]}</a></div></td>
+                <td><div><a href="tel:${record["phone-number"]}" target="_blank" class="link prpl-clr">${record["phone-number"]}</a></div></td>
                 <td><div>${record["university"]}</div></td>
                 <td><div>${record["speciality"]}</div></td>
                 <td><div>${record["level"]}</div></td>
@@ -136,10 +136,10 @@ async function showTable(collectionName){
                 <td><div>${record["sub-dep"]}</div></td>
                 <td><div><details><summary style="background: #ffffff; color: var(--fg-prpl); padding: 3px 7px; border-radius: 50px; cursor: pointer;">Motivations</summary>${record["motivations"]}</details></div></td>
                 <td><div>${record["discord-id"]}</div></td>
-                <td><div>${record["instagram-id"] || ""}</div></td>
-                <td><div>${record["linkedin-link"] || ""}</div></td>
-                <td><div>${record["github-link"] || ""}</div></td>
-                <td><div>${record["portfolio-link"] || ""}</div></td>
+                <td><div><a href="https://www.instagram.com/${(record["instagram-id"] || "").replace("@", "")}" target="_blank" class="link prpl-clr">${record["instagram-id"] || ""}</a></div></td>
+                <td><div><a href="${record["linkedin-link"]}" target="_blank" class="link prpl-clr">${record["linkedin-link"] || ""}</a></div></td>
+                <td><div><a href="${record["github-link"]}" target="_blank" class="link prpl-clr">${record["github-link"] || ""}</a></div></td>
+                <td><div><a href="${record["portfolio-link"]}" target="_blank" class="link prpl-clr">${record["portfolio-link"] || ""}</a></div></td>
                 <td><div>${record["has-exp"] || ""}</div></td>
                 <td><div><details><summary style="background: #ffffff; color: var(--fg-prpl); padding: 3px 7px; border-radius: 50px; cursor: pointer;">Experience</summary>${record["exp"] || ""}</details></div></td>
                 <td><div><details><summary style="background: #ffffff; color: var(--fg-prpl); padding: 3px 7px; border-radius: 50px; cursor: pointer;">CS Skills</summary>${record["cs-skills"] || ""}</details></div></td>
@@ -150,7 +150,45 @@ async function showTable(collectionName){
         let tr = document.createElement("tr");
         document.querySelector(`#${collectionName}-table table tbody`).appendChild(tr);
         tr.innerHTML = row;
+
     }
 
     document.querySelector("#showTable").innerHTML = `<span class="orgn-clr">${records.length} records found.</span>`;
+
+    document.querySelectorAll("tr div.showData").forEach((idDiv) => {
+        idDiv.addEventListener("click", (el) => {
+            showApplyer(parseInt(el.target.textContent));
+        });
+    });
+
+    applyers = [...records];
+}
+
+/* ------------------------------------------------------------------------------------------------------------------ */
+
+
+let applyers = [];
+
+function showApplyer(id){
+
+    let applyerDialog = document.querySelector("dialog#applyer-data");
+
+    let applyer = applyers[id - 1];
+
+
+    for(let field in applyer){
+        if(document.querySelector(`dialog#applyer-data #${field}`) != null){
+            document.querySelector(`dialog#applyer-data #${field}`).innerHTML = applyer[field];
+        }
+    }
+
+
+    applyerDialog.showModal();
+    applyerDialog.addEventListener("click", e => {
+        e.preventDefault();
+        e.stopPropagation();
+        if(e.target.classList.contains("close")){
+            applyerDialog.close();
+        }
+    });
 }

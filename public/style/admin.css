@@ -93,12 +93,187 @@ form > *{
     background-color: var(--fg-prpl);
 }
 
+#applyers-table table tr td:first-of-type div{
+    cursor: pointer;
+}
+
 #logOut{
     display: none;
 }
 
+dialog#applyer-data{
+    position: fixed;
+    top: 50%;
+    left: 50%;
+    transform: translate(-50%, -50%);
+    width: 99vw;
+    max-width: 700px;
+    max-height: calc(99vh - 60px);
+    overflow-y: auto;
+    border-radius: 20px;
+    background: var(--bg-dprpl);
+    border: none;
+    padding: 20px 10px;
+    border: 1px solid #ffffff;
+}
+
+dialog#applyer-data > *{
+    word-break: break-all;
+}
+
+dialog#applyer-data > div{
+    display: grid;
+    grid-template-columns: repeat(5, 1fr);
+    grid-template-areas: "frst-nm frst-nm lst-nm lst-nm close"
+                         "dt-f-brth dt-f-brth dt-f-brth dt-f-brth dt-f-brth"
+                         "ml ml ml ml ml"
+                         "phn-nmbr phn-nmbr phn-nmbr phn-nmbr phn-nmbr"
+                         "unvrst unvrst unvrst unvrst unvrst"
+                         "spclt spclt spclt spclt spclt"
+                         "lvl lvl mtrcl mtrcl mtrcl"
+                         "mtvtn mtvtn mtvtn mtvtn mtvtn"
+                         "xprnc xprnc xprnc xprnc xprnc"
+                         "cs-sklls cs-sklls cs-sklls cs-sklls cs-sklls"
+                         "sb-dp sb-dp sb-dp sb-dp sb-dp"
+                         "thr-sklls thr-sklls thr-sklls thr-sklls thr-sklls"
+                         "dscrd dscrd dscrd dscrd dscrd"
+                         "nstgrm nstgrm nstgrm nstgrm nstgrm"
+                         "lnkdn lnkdn lnkdn lnkdn lnkdn"
+                         "gthb gthb gthb gthb gthb"
+                         "prtfl prtfl prtfl prtfl prtfl";
+    gap: 5px;
+    justify-items: left;
+    align-items: center;
+}
+
+dialog#applyer-data > div > div{
+    width: 100%;
+}
+
+dialog#applyer-data > div > div#frst-nm, dialog#applyer-data > div > div#lst-nm, dialog#applyer-data > div > div#close{
+    display: flex;
+    justify-content: center;
+    align-items: center;
+}
+
+dialog#applyer-data > div > div span.icon svg{
+    position: relative;
+    top: 5px;
+}
+
+dialog#applyer-data div div#close span.close{
+    grid-area: close;
+    width: 40px;
+    height: 40px;
+    background-color: var(--fg-prpl);
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    border-radius: 100%;
+    cursor: pointer;
+    color: #ffffff;
+}
+
+dialog#applyer-data div div#frst-nm{
+    grid-area: frst-nm;
+}
+
+dialog#applyer-data div div#lst-nm{
+    grid-area: lst-nm;
+}
+
+dialog#applyer-data div div#dt-f-brth{
+    grid-area: dt-f-brth;
+}
+
+dialog#applyer-data div div#ml{
+    grid-area: ml;
+}
+
+dialog#applyer-data div div#phn-nmbr{
+    grid-area: phn-nmbr;
+}       
+
+dialog#applyer-data div div#unvrst{
+    grid-area: unvrst;
+}
+
+dialog#applyer-data div div#spclt{
+    grid-area: spclt;
+}
+
+dialog#applyer-data div div#lvl{
+    grid-area: lvl;
+}
+
+dialog#applyer-data div div#mtrcl{
+    grid-area: mtrcl;
+}
+
+dialog#applyer-data div div#mtvtn{
+    grid-area: mtvtn;
+}
+
+dialog#applyer-data div div#xprnc{
+    grid-area: xprnc;
+}
+
+dialog#applyer-data div div#sb-dp{
+    grid-area: sb-dp;
+}
+
+dialog#applyer-data div div#cs-sklls{
+    grid-area: cs-sklls;
+}
+
+dialog#applyer-data div div#thr-sklls{
+    grid-area: thr-sklls;
+}
+
+dialog#applyer-data div div#dscrd{
+    grid-area: dscrd;
+}
+
+dialog#applyer-data div div#nstgrm{
+    grid-area: nstgrm;
+}
+
+dialog#applyer-data div div#lnkdn{
+    grid-area: lnkdn;
+}
+
+dialog#applyer-data div div#gthb{
+    grid-area: gthb;
+}
+
+dialog#applyer-data div div#prtfl{
+    grid-area: prtfl;
+}
+
+
 @media screen and (min-width: 50px) and (max-width: 767px){
     #logOutBtn{
         padding: 3px 6px;
+    }
+
+    dialog#applyer-data > div{
+        grid-template-areas: "frst-nm frst-nm frst-nm frst-nm close"
+                             "lst-nm lst-nm lst-nm lst-nm close"
+                             "dt-f-brth dt-f-brth dt-f-brth dt-f-brth dt-f-brth"
+                             "ml ml ml ml ml"
+                             "phn-nmbr phn-nmbr phn-nmbr phn-nmbr phn-nmbr"
+                             "unvrst unvrst unvrst unvrst unvrst"
+                             "spclt spclt spclt spclt spclt"
+                             "lvl lvl mtrcl mtrcl mtrcl"
+                             "mtvtn mtvtn mtvtn mtvtn mtvtn"
+                             "xprnc xprnc xprnc xprnc xprnc"
+                             "cs-sklls cs-sklls cs-sklls cs-sklls cs-sklls"
+                             "sb-dp sb-dp sb-dp sb-dp sb-dp"
+                             "thr-sklls thr-sklls thr-sklls thr-sklls thr-sklls"
+                             "dscrd dscrd dscrd dscrd dscrd"
+                             "nstgrm nstgrm nstgrm nstgrm nstgrm"
+                             "lnkdn lnkdn lnkdn lnkdn lnkdn"
+                             "gthb gthb gthb gthb gthb"
+                             "prtfl prtfl prtfl prtfl prtfl";
     }
 }

@@ -26,20 +26,22 @@ form > *{
     max-width: 100vw;
     padding: 0 10px;
     overflow-x: auto;
+    visibility: hidden;
 }
 
-#applyers-table::-webkit-scrollbar{
+::-webkit-scrollbar{
+    width: 10px;
     height: 10px;
     background-color: #ffffff;
     border-radius: 10px;
 }
 
-#applyers-table::-webkit-scrollbar-track{
+::-webkit-scrollbar-track{
     background: #ffffff;
     border-radius: 10px;
 }
 
-#applyers-table::-webkit-scrollbar-thumb{
+::-webkit-scrollbar-thumb{
     background-color: var(--fg-prpl); /* Scrollbar color */
     border-radius: 10px;     /* Make scrollbar rounded */
     border: 2px solid #ffffff; /* Padding around the thumb */
@@ -77,11 +79,9 @@ form > *{
     overflow-y: auto;
 }
 
-#applyers-table table tr td div{
-    max-width: max-content;
-    height: 10%;
-    max-height: 70px !important;
-    overflow-y: auto;
+#applyers-table table tr td div:not(#applyers-table table tr td:first-of-type div){
+    min-width: 150px;
+    text-align: center;
 }
 
 #applyers-table table th:not(:first-of-type), 

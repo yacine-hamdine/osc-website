@@ -109,33 +109,41 @@ async function getTable(collectionName){
 }
 
 async function showTable(collectionName){
+
+    document.getElementById(`${collectionName}-table`).style.visibility = 'visible';
+
+    document.querySelector("#showTable").innerHTML = "Fetching...";
+
     // Get the table
     let records = await getTable(collectionName);
 
     for(let id = 1; id <= records.length; id++){
+
+        let record = records[id - 1];
+
         let row = `
             <tr>
                 <td><div>${id}</div></td>
-                <td><div>${records[id - 1]["first-name"]}</div></td>
-                <td><div>${records[id - 1]["last-name"]}</div></td>
-                <td><div>${records[id - 1]["date-of-birth"]}</div></td>
-                <td><div>${records[id - 1]["email"]}</div></td>
-                <td><div>${records[id - 1]["phone-number"]}</div></td>
-                <td><div>${records[id - 1]["university"]}</div></td>
-                <td><div>${records[id - 1]["speciality"]}</div></td>
-                <td><div>${records[id - 1]["level"]}</div></td>
-                <td><div>${records[id - 1]["matricule"]}</div></td>
-                <td><div>${records[id - 1]["discord-id"]}</div></td>
-                <td><div>${records[id - 1]["instagram-id"]}</div></td>
-                <td><div>${records[id - 1]["linkedin-link"]}</div></td>
-                <td><div>${records[id - 1]["github-link"]}</div></td>
-                <td><div>${records[id - 1]["portfolio-link"]}</div></td>
-                <td><div>${records[id - 1]["has-exp"]}</div></td>
-                <td><div>${records[id - 1]["exp"]}</div></td>
-                <td><div>${records[id - 1]["cs-skills"]}</div></td>
-                <td><div>${records[id - 1]["other-skills"]}</div></td>
-                <td><div>${records[id - 1]["sub-dep"]}</div></td>
-                <td><div>${records[id - 1]["motivations"]}</div></td>
+                <td><div>${record["first-name"]}</div></td>
+                <td><div>${record["last-name"]}</div></td>
+                <td><div>${record["date-of-birth"]}</div></td>
+                <td><div>${record["email"]}</div></td>
+                <td><div>${record["phone-number"]}</div></td>
+                <td><div>${record["university"]}</div></td>
+                <td><div>${record["speciality"]}</div></td>
+                <td><div>${record["level"]}</div></td>
+                <td><div>${record["matricule"]}</div></td>
+                <td><div>${record["sub-dep"]}</div></td>
+                <td><div><details><summary style="background: #ffffff; color: var(--fg-prpl); padding: 3px 7px; border-radius: 50px; cursor: pointer;">Motivations</summary>${record["motivations"]}</details></div></td>
+                <td><div>${record["discord-id"]}</div></td>
+                <td><div>${record["instagram-id"] || ""}</div></td>
+                <td><div>${record["linkedin-link"] || ""}</div></td>
+                <td><div>${record["github-link"] || ""}</div></td>
+                <td><div>${record["portfolio-link"] || ""}</div></td>
+                <td><div>${record["has-exp"] || ""}</div></td>
+                <td><div><details><summary style="background: #ffffff; color: var(--fg-prpl); padding: 3px 7px; border-radius: 50px; cursor: pointer;">Experience</summary>${record["exp"] || ""}</details></div></td>
+                <td><div><details><summary style="background: #ffffff; color: var(--fg-prpl); padding: 3px 7px; border-radius: 50px; cursor: pointer;">CS Skills</summary>${record["cs-skills"] || ""}</details></div></td>
+                <td><div><details><summary style="background: #ffffff; color: var(--fg-prpl); padding: 3px 7px; border-radius: 50px; cursor: pointer;">Other Skills</summary>${record["other-skills"] || ""}</details></div></td>
             </tr>
         `; 
 
@@ -143,4 +151,6 @@ async function showTable(collectionName){
         document.querySelector(`#${collectionName}-table table`).appendChild(tr);
         tr.innerHTML = row;
     }
+
+    document.querySelector("#showTable").innerHTML = `<span class="orgn-clr">${records.length} records found.</span>`;
 }

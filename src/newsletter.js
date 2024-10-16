@@ -41,6 +41,9 @@ const submit = form.querySelector("#submit");
 form.addEventListener("submit", (e) => {
     e.preventDefault();
     const email = form.querySelector('#email').value;
+    if(!/^[a-zA-Z0-9._%+-]+@[a-zA-Z0-9.-]+\.[a-zA-Z]{2,}$/.test(email)){
+        return alert("Invalid Email Address");
+    }
     subscribe(email).then(res => {
         if(res != "Subscription successful"){
             alert(res);

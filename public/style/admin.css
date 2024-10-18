@@ -101,6 +101,12 @@ form > *{
     display: none;
 }
 
+#btns{
+    display: flex;
+    flex-wrap: wrap;
+    gap: 10px;
+}
+
 dialog#applyer-data{
     position: fixed;
     top: 50%;
@@ -124,7 +130,8 @@ dialog#applyer-data > *{
 dialog#applyer-data > div{
     display: grid;
     grid-template-columns: repeat(5, 1fr);
-    grid-template-areas: "frst-nm frst-nm lst-nm lst-nm close"
+    grid-template-areas: "frst-nm frst-nm frst-nm frst-nm close"
+                         "lst-nm lst-nm lst-nm lst-nm close"
                          "dt-f-brth dt-f-brth dt-f-brth dt-f-brth dt-f-brth"
                          "ml ml ml ml ml"
                          "phn-nmbr phn-nmbr phn-nmbr phn-nmbr phn-nmbr"
@@ -140,7 +147,8 @@ dialog#applyer-data > div{
                          "nstgrm nstgrm nstgrm nstgrm nstgrm"
                          "lnkdn lnkdn lnkdn lnkdn lnkdn"
                          "gthb gthb gthb gthb gthb"
-                         "prtfl prtfl prtfl prtfl prtfl";
+                         "prtfl prtfl prtfl prtfl prtfl"
+                         "nts nts nts ccptd ccptd";
     gap: 5px;
     justify-items: left;
     align-items: center;
@@ -152,7 +160,7 @@ dialog#applyer-data > div > div{
 
 dialog#applyer-data > div > div#frst-nm, dialog#applyer-data > div > div#lst-nm, dialog#applyer-data > div > div#close{
     display: flex;
-    justify-content: center;
+    justify-content: left;
     align-items: center;
 }
 
@@ -250,6 +258,13 @@ dialog#applyer-data div div#prtfl{
     grid-area: prtfl;
 }
 
+dialog#applyer-data div div#nts{
+    grid-area: nts;
+}
+
+dialog#applyer-data div div#ccptd{
+    grid-area: ccptd;
+}
 
 @media screen and (min-width: 50px) and (max-width: 767px){
     #logOutBtn{
@@ -274,6 +289,8 @@ dialog#applyer-data div div#prtfl{
                              "nstgrm nstgrm nstgrm nstgrm nstgrm"
                              "lnkdn lnkdn lnkdn lnkdn lnkdn"
                              "gthb gthb gthb gthb gthb"
-                             "prtfl prtfl prtfl prtfl prtfl";
+                             "prtfl prtfl prtfl prtfl prtfl"
+                             "nts nts nts nts nts"
+                             "ccptd ccptd ccptd ccptd ccptd";
     }
 }

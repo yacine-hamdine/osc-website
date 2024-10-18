@@ -1,6 +1,6 @@
 import { app } from './firebase.js';
 import { getAuth, onAuthStateChanged, signInWithEmailAndPassword, signOut } from "firebase/auth";
-import { getFirestore, collection, getDocs } from "firebase/firestore"; 
+import { getFirestore, collection, getDocs, where, query, doc, updateDoc } from "firebase/firestore"; 
 
 // Initialize Firebase Authentication
 const auth = getAuth();
@@ -32,7 +32,10 @@ async function launch(user){
         .then(html => {
             // Load Dashboard
             dashboard.innerHTML = html;
-            document.querySelector("#showTableBtn").addEventListener('click', () => {showTable("applyers")})
+            document.querySelector("#showTableBtn").addEventListener('click', (ev) => {showTable(ev, "applyers")});
+            document.querySelector("#showAcceptedBtn").addEventListener('click', (ev) => {showTable(ev, "applyers", "membership==Accepted")});
+            document.querySelector("#showNotAcceptedBtn").addEventListener('click', (ev) => {showTable(ev, "applyers", "membership==Not Accepted")});
+            document.querySelector("#download-maillist").addEventListener('click', () => {downloadMailist("applyers")});
         })
         .catch(error => {
             console.error('Error loading template:', error);
@@ -80,16 +83,29 @@ document.querySelector("#admin-login-form form").addEventListener("submit", (e) 
 
 document.getElementById('logOutBtn').addEventListener('click', () => {logout()});
 
-async function getTable(collectionName){
+async function getTable(collectionName, filter){
 
     const db = getFirestore(app);
 
     try{
         // Reference to the collection you want to retrieve documents from
         const table = collection(db, collectionName);
-    
-        // Retrieve the documents in the collection
-        const querySnapshot = await getDocs(table);
+        
+        let q;
+
+        if(filter){
+            q = query(table, where(filter.split("==")[0], '==', filter.split("==")[1]));
+        }else{
+            q = table;
+        }
+
+        const querySnapshot = await getDocs(q);
+
+        // Check if any documents were returned
+        if(querySnapshot.empty){
+            console.error('No Matching Docs');
+            return null; // Handle as needed
+        }
 
         // Container for docs
         let records = [];
@@ -97,7 +113,10 @@ async function getTable(collectionName){
         // Loop through the documents and log the data
         
         querySnapshot.forEach((doc) => {
-            records.push(doc.data());
+            records.push({
+                id: doc.id,
+                ...doc.data()
+            });
             //console.log(`${doc.id} =>`, doc.data());
         });
 
@@ -108,14 +127,23 @@ async function getTable(collectionName){
       }
 }
 
-async function showTable(collectionName){
+async function showTable(ev, collectionName, filter){
 
     document.getElementById(`${collectionName}-table`).style.visibility = 'visible';
-
-    document.querySelector("#showTable").innerHTML = "Fetching...";
+    document.querySelectorAll("#btns > div").forEach(btn => {
+        btn.querySelector("button").removeAttribute("disabled");
+    });
+    ev.target.setAttribute("disabled", "disabled");
+    document.querySelector("#message").innerHTML = "Fetching...";
+    document.querySelector(`#${collectionName}-table table tbody`).innerHTML = "";
 
     // Get the table
-    let records = await getTable(collectionName);
+    let records = await getTable(collectionName, filter);
+    
+    if(records == undefined || records == null){
+        document.querySelector("#message").innerHTML = `No matching records.`;
+        return;
+    }
 
     for(let id = 1; id <= records.length; id++){
 
@@ -123,11 +151,11 @@ async function showTable(collectionName){
 
         let row = `
             <tr>
-                <td><div class="showData secondary-btn">${id}</div></td>
+                <td><div class="showData secondary-btn" data-doc-id="${record.id}">${id}</div></td>
                 <td><div>${record["first-name"]}</div></td>
                 <td><div>${record["last-name"]}</div></td>
                 <td><div>${record["date-of-birth"]}</div></td>
-                <td><div><a href="mailto:${record["email"]}" target="_blank" class="link prpl-clr">${record["email"]}</a></div></td>
+                <td><div><a href="mailto:${record["email"]}" target="_blank" class="link prpl-clr email">${record["email"]}</a></div></td>
                 <td><div><a href="tel:${record["phone-number"]}" target="_blank" class="link prpl-clr">${record["phone-number"]}</a></div></td>
                 <td><div>${record["university"]}</div></td>
                 <td><div>${record["speciality"]}</div></td>
@@ -144,6 +172,8 @@ async function showTable(collectionName){
                 <td><div><details><summary style="background: #ffffff; color: var(--fg-prpl); padding: 3px 7px; border-radius: 50px; cursor: pointer;">Experience</summary>${record["exp"] || ""}</details></div></td>
                 <td><div><details><summary style="background: #ffffff; color: var(--fg-prpl); padding: 3px 7px; border-radius: 50px; cursor: pointer;">CS Skills</summary>${record["cs-skills"] || ""}</details></div></td>
                 <td><div><details><summary style="background: #ffffff; color: var(--fg-prpl); padding: 3px 7px; border-radius: 50px; cursor: pointer;">Other Skills</summary>${record["other-skills"] || ""}</details></div></td>
+                <td><div><details><summary style="background: #ffffff; color: var(--fg-prpl); padding: 3px 7px; border-radius: 50px; cursor: pointer;">Notes</summary><div id="notes">${record["notes"] || ""}</div></details></div></td>
+                <td><div id="membership">${record["membership"] || ""}</div></td>
             </tr>
         `; 
 
@@ -153,7 +183,7 @@ async function showTable(collectionName){
 
     }
 
-    document.querySelector("#showTable").innerHTML = `<span class="orgn-clr">${records.length} records found.</span>`;
+    document.querySelector("#message").innerHTML = `${records.length} records found. (filter: ${filter?.split("==")[1] || "none"})`;
 
     document.querySelectorAll("tr div.showData").forEach((idDiv) => {
         idDiv.addEventListener("click", (el) => {
@@ -162,6 +192,7 @@ async function showTable(collectionName){
     });
 
     applyers = [...records];
+
 }
 
 /* ------------------------------------------------------------------------------------------------------------------ */
@@ -178,7 +209,11 @@ function showApplyer(id){
 
     for(let field in applyer){
         if(document.querySelector(`dialog#applyer-data #${field}`) != null){
-            document.querySelector(`dialog#applyer-data #${field}`).innerHTML = applyer[field];
+            if(field != null && field != undefined && field != ""){
+                document.querySelector(`dialog#applyer-data #${field}`).innerHTML = applyer[field];
+            }else{
+                document.querySelector(`dialog#applyer-data #${field}`).innerHTML = "";
+            }
         }
     }
 
@@ -189,6 +224,82 @@ function showApplyer(id){
         e.stopPropagation();
         if(e.target.classList.contains("close")){
             applyerDialog.close();
+            document.querySelectorAll("dialog#applyer-data .content").forEach(el => {
+                el.innerHTML = "";
+            });
+            document.querySelector("#notes").addEventListener("input");
+            document.querySelector("#ccptd form button").removeEventListener("click");
         }
     });
+
+
+    // ADD NOTES ---------------------------------------------------------
+    document.querySelector("#notes").addEventListener("input", () => {
+        document.querySelector("#save-notes").removeAttribute("disabled");
+    });
+    document.querySelector("#save-notes").addEventListener("click", () => {
+        applicationUpdate(id, applyer.id, "notes", document.querySelector("#notes").value).then(res => {
+            alert(res);
+            return;
+        }).catch(err => {
+            console.error(err);
+            return;
+        });
+    });
+
+
+    // SET MEMBERSHIP STATUS ---------------------------------------------------------
+    document.querySelector("#ccptd form button").addEventListener("click", () => {
+        applicationUpdate(id, applyer.id, "membership", document.querySelector("#ccptd form select").value).then(res => {
+            alert(res);
+            return;
+        }).catch(err => {
+            console.error(err);
+            return;
+        });
+    });
+}
+
+async function applicationUpdate(id, docId, type, data){
+    const db = getFirestore(app);
+    const docRef = doc(db, "applyers", docId);
+    try {
+        await updateDoc(docRef, {
+            [type]: data
+        });
+        document.querySelector(`#applyer-data #${type}`).innerHTML = data;
+        document.querySelector(`#applyers-table table tbody tr:nth-of-type(${id}) #${type}`).innerHTML = data;
+        return 'Updated Successfully';
+    } catch (error) {
+        console.error('Error updating:', error);
+        return 'Error updating.';
+    }
+}
+
+function downloadMailist(table){
+    let emailsArray = [];
+
+    document.querySelectorAll(`#${table}-table .email`).forEach(el => {
+        emailsArray.push(el.textContent);
+    });
+
+    const emails = emailsArray.join('\n');
+
+    if(!emails || emails.length == 0){
+        return;
+    } 
+
+    // Create a Blob object with the email data
+    const blob = new Blob([emails], { type: 'text/plain' });
+
+    // Create a link element to trigger the download
+    const link = document.createElement('a');
+    link.style.visibility = 'hidden';
+    link.href = URL.createObjectURL(blob);
+    link.download = 'emails.txt';
+
+    // Append the link, click it, and then remove it
+    document.body.appendChild(link);
+    link.click();
+    document.body.removeChild(link);
 }

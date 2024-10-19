@@ -35,7 +35,7 @@ async function launch(user){
             document.querySelector("#showTableBtn").addEventListener('click', (ev) => {showTable(ev, "applyers")});
             document.querySelector("#showAcceptedBtn").addEventListener('click', (ev) => {showTable(ev, "applyers", "membership==Accepted")});
             document.querySelector("#showNotAcceptedBtn").addEventListener('click', (ev) => {showTable(ev, "applyers", "membership==Not Accepted")});
-            document.querySelector("#download-maillist").addEventListener('click', () => {downloadMailist("applyers")});
+            document.querySelector("#download-maillist").addEventListener('dblclick', () => {downloadMailist("applyers")});
         })
         .catch(error => {
             console.error('Error loading template:', error);

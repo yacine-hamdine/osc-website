@@ -20,6 +20,103 @@ main > div:not(#illustration){
     height: 100% !important;
 }
 
+.category#upcoming{
+    padding: 50px 0;
+}
+
+.category#upcoming #event{
+    display: flex;
+    flex-direction: row;
+    align-items: center;
+    justify-content: space-around;
+    gap: 30px;
+    background: var(--bg-glass);
+    box-shadow: var(--shdw-glass);
+    backdrop-filter: var(--filter-glass);
+    -webkit-backdrop-filter: var(--filter-glass);
+    padding: 20px 10px;
+    border-radius: 20px;
+    position: relative;
+    overflow: hidden;
+}
+
+.category#upcoming #event:before{
+    content: '';
+    position: absolute;
+    top: 0;
+    left: -150%;
+    width: 150%;
+    height: 100%;
+    background: linear-gradient(90deg, transparent 0%, rgba(65, 32, 90, 0.7) 50%, transparent 100%);
+    animation: shimmer 2s infinite alternate;
+    z-index: -1;
+}
+
+
+.category#upcoming #event > div{
+    width: 100%;
+}
+
+.category#upcoming #event #content, .category#upcoming #event #infos{
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: space-around;
+    gap: 10px;
+}
+
+.category#upcoming #event #poster{
+    display: flex;
+    justify-content: center;
+    align-items: center;
+}
+
+.category#upcoming #event #poster img{
+    width: 90%;
+    max-width: 500px;
+    height: auto;
+    border-radius: 20px;
+}
+
+.category#upcoming #event #view{
+    padding: 20px 0;
+}
+
+.category#upcoming #event #view a{
+    display: initial;
+    min-width: 100% !important;
+    position: relative;
+    z-index: 0;
+}
+
+.category#upcoming #event #view a:before{
+    content: '';
+    background: linear-gradient(45deg, #DA4D04, #AE92C2, #E2FF00);
+    position: absolute;
+    top: -2px;
+    left: -2px;
+    background-size: 400%;
+    z-index: -1;
+    filter: blur(5px);
+    width: calc(100% + 4px);
+    height: calc(100% + 4px);
+    animation: glowing 20s linear infinite;
+    opacity: 1; /* Set to 1 to make it visible permanently */
+    border-radius: 50px;
+}
+
+.category#upcoming #event #view a:after{
+    z-index: -1;
+    content: '';
+    position: absolute;
+    width: 100%;
+    height: 100%;
+    background: var(--fg-orng);
+    left: 0;
+    top: 0;
+    border-radius: 50px;
+}
+
 .category{
     display: flex;
     flex-direction: column;
@@ -104,5 +201,9 @@ main > div:not(#illustration){
         grid-template-columns: 1fr;
         gap: 15px;
         padding: 10px 0;
+    }
+
+    .category#upcoming #event{
+        flex-direction: column;
     }
 }

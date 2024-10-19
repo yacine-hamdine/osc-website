@@ -1,0 +1,115 @@
+*{
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    text-align: center;
+}
+
+body{
+    font-family: 'Arial', sans-serif;
+    background-color: #1b1b1b; 
+    color: white; 
+    background-image: url('/assets/images/board-masters/bg-lg.svg'); 
+    background-size: cover; 
+    background-repeat: no-repeat;
+    background-position: center;
+    background-attachment: fixed;
+    width: 100vw;
+}
+
+#logo img{
+    width: 90%;
+    max-width: 300px;
+}
+
+.yllw-clr{
+    color: #C19E17;
+}
+
+.brwn-clr{
+    color: #2A1C12;
+}
+
+#header{
+    display: flex;
+    flex-direction: row;
+    justify-content: space-around;
+    align-items: center;
+    width: 100%;
+}
+
+#dat{
+    margin: 50px 0;
+    width: 100%;
+    display: flex;
+    flex-direction: row;
+    justify-content: center;
+    align-items: center;
+}
+
+#dat #day, #dat #time{
+    border: 3px solid #C19E17;
+    padding: 5px 30px;
+}
+
+#dat #date{
+    background-color: #C19E17;
+    padding: 15px 30px;
+}
+
+#btn a{
+    background-color: #C19E17;
+    text-decoration: none;
+    font-weight: bold;
+    color: #2A1C12;
+    padding: 15px 70px;
+    width: 200px;
+}
+
+#hap{
+    width: 100%;
+    display: flex;
+    flex-direction: row;
+    justify-content: space-around;
+    align-items: center;
+    margin: 50px 0;
+    gap: 50px;
+}
+
+#hap > div{
+    width: 100%;
+}
+
+#hap #host img{
+    width: 90%;
+    max-width: 250px;
+}
+
+#hap #place{
+    display: flex;
+    flex-direction: row;
+    justify-content: center;
+    align-items: center;
+}
+
+
+@media screen and (min-width: 50px) and (max-width: 767px){
+    body{
+        background-image: url('/assets/images/board-masters/bg-sm.svg'); 
+        min-height: 100vh;
+        width: 100vw;
+        padding: 10px 20px;
+    }
+
+    #header{
+        flex-direction: column;
+    }
+    
+    #dat{
+        flex-direction: column;
+    }
+
+    #hap{
+        flex-direction: column-reverse;
+    }
+}

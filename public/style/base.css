@@ -175,6 +175,8 @@ header{
     left: 0;
     background: var(--bg-dprpl);
     z-index: 100;
+    gap: 30px;
+    padding: 0 10%;
 }
 
 #hamburger{
@@ -185,10 +187,7 @@ nav{
     display: flex;
     flex-direction: row;
     gap: 30px;
-}
-
-#space{
-    display: none;
+    margin-left: auto;
 }
 
 footer{
@@ -277,6 +276,8 @@ footer #copyright{
 
     header{
         height: 50px;
+        gap: 0;
+        padding: 0;
     }
 
     #hamburger{
@@ -297,6 +298,7 @@ footer #copyright{
         align-items: baseline;
         padding: 20px 30px;
         transition: all ease-in-out .1s;
+        margin-left: none;
     }
 
     nav a{
@@ -309,11 +311,6 @@ footer #copyright{
 
     #logo img{
         width: 180px;
-    }
-
-    #space{
-        display: inline-block;
-        padding: 0 10px;
     }
 
     footer #infos{

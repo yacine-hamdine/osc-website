@@ -1,0 +1,25 @@
+export type Applyer = {
+  id: string;
+  "first-name": string;
+  "last-name": string;
+  "date-of-birth": string;
+  email: string;
+  "phone-number": string;
+  university: string;
+  speciality: string;
+  level: string;
+  matricule: string;
+  "sub-dep": string;
+  motivations: string;
+  "discord-id": string;
+  "instagram-id"?: string;
+  "linkedin-link"?: string;
+  "github-link"?: string;
+  "portfolio-link"?: string;
+  "has-exp"?: string;
+  exp?: string;
+  "cs-skills"?: string;
+  "other-skills"?: string;
+  notes?: string;
+  membership?: string;
+};

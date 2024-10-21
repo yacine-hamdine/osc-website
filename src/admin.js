@@ -83,6 +83,16 @@ document.querySelector("#admin-login-form form").addEventListener("submit", (e) 
 
 document.getElementById('logOutBtn').addEventListener('click', () => {logout()});
 
+/**
+ * @typedef {import("./Applyer.d.ts").Applyer} Applyer
+ */
+
+/**
+ * 
+ * @param {"applyers"} collectionName - name of the collection in db
+ * @param {`${"membership"}==${"Accepted"| "Not Accepted"}`?} filter // woah, am a genius :D (you can make this as a type, like make an Enum containing filters values)
+ * @returns {Promise<Applyer[]>} - array of applyers
+ */
 async function getTable(collectionName, filter){
 
     const db = getFirestore(app);
@@ -302,4 +312,66 @@ function downloadMailist(table){
     document.body.appendChild(link);
     link.click();
     document.body.removeChild(link);
+}
+
+/**
+ * @description a function to download the applyers data as a csv file
+ * 
+ * TODO: add a filter to the function to filter the data before downloading (eceque accepted, walla rejected walla all)
+ */
+
+async function downloadCSV() {
+  const records = await getTable("applyers");
+  let csv = [];
+  /**
+   * @type {(keyof Applyer)[]}
+   */
+  let header = [
+    "id",
+    "first-name",
+    "last-name",
+    "date-of-birth",
+    "email",
+    "phone-number",
+    "university",
+    "speciality",
+    "level",
+    "matricule",
+    "sub-dep",
+    "motivations",
+    "discord-id",
+    "instagram-id",
+    "linkedin-link",
+    "github-link",
+    "portfolio-link",
+    "has-exp",
+    "exp",
+    "cs-skills",
+    "other-skills",
+    "notes",
+    "membership",
+  ];
+
+  csv.push(header.join(","));
+  for (let i = 0; i < records.length; i++) {
+    let row = [];
+    for (let j = 0; j < header.length; j++) {
+      let cell = records[i][header[j]] || "";
+      cell = cell.replaceAll('"', '""');
+      cell = `"${cell}"`;
+      row.push((records[i][header[j]] || "").replaceAll(",", "\\*"));
+    }
+    csv.push(row.join(", "));
+  }
+
+  const blob = new Blob([csv.join("\n")], { type: "text/csv" });
+
+  const link = document.createElement("a");
+  link.style.visibility = "hidden";
+  link.href = URL.createObjectURL(blob);
+  link.download = "emails.csv";
+
+  document.body.appendChild(link);
+  link.click();
+  document.body.removeChild(link);
 }

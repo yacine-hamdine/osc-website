@@ -35,7 +35,6 @@ async function launch(user){
             document.querySelector("#showTableBtn").addEventListener('click', (ev) => {showTable(ev, "applyers")});
             document.querySelector("#showAcceptedBtn").addEventListener('click', (ev) => {showTable(ev, "applyers", "membership==Accepted")});
             document.querySelector("#showNotAcceptedBtn").addEventListener('click', (ev) => {showTable(ev, "applyers", "membership==Not Accepted")});
-            document.querySelector("#download-maillist").addEventListener('dblclick', () => {downloadMailist("applyers")});
         })
         .catch(error => {
             console.error('Error loading template:', error);
@@ -137,6 +136,7 @@ async function getTable(collectionName, filter){
       }
 }
 
+
 async function showTable(ev, collectionName, filter){
 
     document.getElementById(`${collectionName}-table`).style.visibility = 'visible';
@@ -162,8 +162,8 @@ async function showTable(ev, collectionName, filter){
         let row = `
             <tr>
                 <td><div class="showData secondary-btn" data-doc-id="${record.id}">${id}</div></td>
-                <td><div>${record["first-name"]}</div></td>
-                <td><div>${record["last-name"]}</div></td>
+                <td><div class="name">${record["first-name"]}</div></td>
+                <td><div class="surname">${record["last-name"]}</div></td>
                 <td><div>${record["date-of-birth"]}</div></td>
                 <td><div><a href="mailto:${record["email"]}" target="_blank" class="link prpl-clr email">${record["email"]}</a></div></td>
                 <td><div><a href="tel:${record["phone-number"]}" target="_blank" class="link prpl-clr">${record["phone-number"]}</a></div></td>
@@ -202,6 +202,15 @@ async function showTable(ev, collectionName, filter){
     });
 
     applyers = [...records];
+
+
+    // Enable Download Buttons
+    document.getElementById("downloadBtns").style.display = "flex";
+    document.querySelectorAll("#downloadBtns button").forEach(btn => {
+        btn.addEventListener("click", (ev) =>  {
+            downloadNameSurnameEmailAs(ev.target.dataset.downloadFormat);
+        });
+    })
 
 }
 
@@ -286,27 +295,43 @@ async function applicationUpdate(id, docId, type, data){
     }
 }
 
-function downloadMailist(table){
-    let emailsArray = [];
+/**
+ * @description a function to download the applyers data as a csv file
+ * 
+ * TODO: add a filter to the function to filter the data before downloading (eceque accepted, walla rejected walla all)
+ */
 
-    document.querySelectorAll(`#${table}-table .email`).forEach(el => {
-        emailsArray.push(el.textContent);
+function downloadAsTxt(separator){
+    let records = [];
+
+    document.querySelectorAll(`#applyers-table tbody tr`).forEach(row => {
+        records.push(
+            row.querySelector(".name").textContent
+            +
+            separator
+            +
+            row.querySelector(".surname").textContent
+            +
+            separator
+            +
+            row.querySelector(".email").textContent
+        );
     });
 
-    const emails = emailsArray.join('\n');
+    const list = records.join('\n');
 
-    if(!emails || emails.length == 0){
+    if(!list || list.length == 0){
         return;
-    } 
+    }
 
     // Create a Blob object with the email data
-    const blob = new Blob([emails], { type: 'text/plain' });
+    const blob = new Blob([list], { type: 'text/plain' });
 
     // Create a link element to trigger the download
     const link = document.createElement('a');
     link.style.visibility = 'hidden';
     link.href = URL.createObjectURL(blob);
-    link.download = 'emails.txt';
+    link.download = 'name_surname_email.txt';
 
     // Append the link, click it, and then remove it
     document.body.appendChild(link);
@@ -314,64 +339,101 @@ function downloadMailist(table){
     document.body.removeChild(link);
 }
 
-/**
- * @description a function to download the applyers data as a csv file
- * 
- * TODO: add a filter to the function to filter the data before downloading (eceque accepted, walla rejected walla all)
- */
+function downloadAsCsv(){
+    /**
+     * @type {(keyof Applyer)[]}
+     */
 
-async function downloadCSV() {
-  const records = await getTable("applyers");
-  let csv = [];
-  /**
-   * @type {(keyof Applyer)[]}
-   */
-  let header = [
-    "id",
-    "first-name",
-    "last-name",
-    "date-of-birth",
-    "email",
-    "phone-number",
-    "university",
-    "speciality",
-    "level",
-    "matricule",
-    "sub-dep",
-    "motivations",
-    "discord-id",
-    "instagram-id",
-    "linkedin-link",
-    "github-link",
-    "portfolio-link",
-    "has-exp",
-    "exp",
-    "cs-skills",
-    "other-skills",
-    "notes",
-    "membership",
-  ];
+    let header = [
+        "first-name",
+        "last-name",
+        "email"
+    ];
 
-  csv.push(header.join(","));
-  for (let i = 0; i < records.length; i++) {
-    let row = [];
-    for (let j = 0; j < header.length; j++) {
-      let cell = records[i][header[j]] || "";
-      cell = cell.replaceAll('"', '""');
-      cell = `"${cell}"`;
-      row.push((records[i][header[j]] || "").replaceAll(",", "\\*"));
+    let records = [];
+
+    records.push(header.join(";"));
+
+    document.querySelectorAll(`#applyers-table tbody tr`).forEach(row => {
+        records.push(
+            row.querySelector(".name").textContent
+            +
+            ";"
+            +
+            row.querySelector(".surname").textContent
+            +
+            ";"
+            +
+            row.querySelector(".email").textContent
+            +
+            ";"
+        );
+    });
+
+    const list = records.join('\n');
+
+    if(!list || list.length == 0){
+        return;
     }
-    csv.push(row.join(", "));
-  }
 
-  const blob = new Blob([csv.join("\n")], { type: "text/csv" });
+    // Create a Blob object with the email data
+    const blob = new Blob([list], { type: 'text/csv' });
 
-  const link = document.createElement("a");
-  link.style.visibility = "hidden";
-  link.href = URL.createObjectURL(blob);
-  link.download = "emails.csv";
+    // Create a link element to trigger the download
+    const link = document.createElement('a');
+    link.style.visibility = 'hidden';
+    link.href = URL.createObjectURL(blob);
+    link.download = 'name_surname_email.csv';
 
-  document.body.appendChild(link);
-  link.click();
-  document.body.removeChild(link);
+    // Append the link, click it, and then remove it
+    document.body.appendChild(link);
+    link.click();
+    document.body.removeChild(link);
+
+}
+
+function downloadAsJson(){
+    let records = [];
+
+    document.querySelectorAll(`#applyers-table tbody tr`).forEach(row => {
+        records.push({
+                "first-name": row.querySelector(".name").textContent,
+                "last-name": row.querySelector(".surname").textContent,
+                "email": row.querySelector(".email").textContent
+        });
+    });
+
+    const list = JSON.stringify(records, null, 2);
+
+    if(!list || list.length == 0){
+        return;
+    }
+
+    // Create a Blob object with the email data
+    const blob = new Blob([list], { type: 'application/json' });
+
+    // Create a link element to trigger the download
+    const link = document.createElement('a');
+    link.style.visibility = 'hidden';
+    link.href = URL.createObjectURL(blob);
+    link.download = 'name_surname_email.json';
+
+    // Append the link, click it, and then remove it
+    document.body.appendChild(link);
+    link.click();
+    document.body.removeChild(link);
+}
+
+function downloadNameSurnameEmailAs(format){
+    switch(format){
+        case "txt":
+            downloadAsTxt(":");
+        break;
+        case "csv":
+            downloadAsCsv();
+        break;
+        case "json":
+            downloadAsJson();
+        break;
+    }
 }

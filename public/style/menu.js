@@ -1,9 +1,11 @@
-function menu() {
-    let menu = document.getElementById('menu');
-    let btn = document.getElementById('hamburger');
-    
-    let closeMenuOnClickOutside = (e) => {
-        if (e.target.id !== "menu" && e.target.id !== "hamburger") {
+function initializeMenu() {
+    const menu = document.getElementById('menu');
+    const btn = document.getElementById('hamburger');
+
+    if (!menu || !btn) return;
+
+    const closeMenuOnClickOutside = (e) => {
+        if (!menu.contains(e.target) && e.target !== btn) {
             menu.style.left = '-100%';
             document.removeEventListener("click", closeMenuOnClickOutside);
         }
@@ -25,6 +27,14 @@ function menu() {
     };
 }
 
-window.innerWidth < 767 ? menu() : null;
+// Initialize only if screen width is below 767px
+if (window.innerWidth < 767) {
+    initializeMenu();
+}
 
-window.onresize = () => {menu()};
+// Add resize event listener to reinitialize on width change
+window.addEventListener('resize', () => {
+    if (window.innerWidth < 767) {
+        initializeMenu();
+    }
+});

@@ -344,30 +344,14 @@ function downloadAsCsv(){
      * @type {(keyof Applyer)[]}
      */
 
-    let header = [
-        "first-name",
-        "last-name",
-        "email"
-    ];
+    let header = Array.from(document.querySelectorAll(`#applyers-table thead tr th:not(th:first-of-type)`)).map(th => th.textContent);
 
     let records = [];
 
     records.push(header.join(";"));
 
     document.querySelectorAll(`#applyers-table tbody tr`).forEach(row => {
-        records.push(
-            row.querySelector(".name").textContent
-            +
-            ";"
-            +
-            row.querySelector(".surname").textContent
-            +
-            ";"
-            +
-            row.querySelector(".email").textContent
-            +
-            ";"
-        );
+        records.push(Array.from(row.querySelectorAll("td:not(td:first-of-type)")).map(td => td.textContent.replace(/;/g, ",").replace(/\n/g, " ")).join(";"));
     });
 
     const list = records.join('\n');

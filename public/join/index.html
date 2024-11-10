@@ -380,6 +380,26 @@
                 }
                 }, 1000);
             </script>
+
+            <script>
+                // Function to check if today matches a specific date
+                function isToday(targetDate) {
+                const today = new Date();
+                return (
+                    today.getFullYear() === targetDate.getFullYear() &&
+                    today.getMonth() === targetDate.getMonth() &&
+                    today.getDate() === targetDate.getDate()
+                );
+                }
+                console.log("checking date...");
+                const specificDate = new Date('2024-11-13'); 
+                if (isToday(specificDate)) {
+                    document.querySelector('#register').remove();
+                    console.log(".");
+                } else {
+                    console.log(".");
+                }
+            </script>
         </div>
 
         <!-- END OF : USE ONLY WHEN REGISRATIONS ARE OPENED, REMOVE OTHERWISE -->

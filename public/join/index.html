@@ -380,27 +380,28 @@
                 }
                 }, 1000);
             </script>
-
-            <script>
-                // Function to check if today matches a specific date
-                function isToday(targetDate) {
-                const today = new Date();
-                return (
-                    today.getFullYear() === targetDate.getFullYear() &&
-                    today.getMonth() === targetDate.getMonth() &&
-                    today.getDate() === targetDate.getDate()
-                );
-                }
-                console.log("checking date...");
-                const specificDate = new Date('2024-11-15'); 
-                if (isToday(specificDate)) {
-                    document.querySelector('#register').remove();
-                    console.log(".");
-                } else {
-                    console.log(".");
-                }
-            </script>
         </div>
+
+        <script>
+            // Function to check if a given date has passed
+            function hasDatePassed(targetDate) {
+                const today = new Date();
+                // Setting today's time to 00:00:00 to ignore the time portion during comparison
+                today.setHours(0, 0, 0, 0);
+                
+                // Compare the target date with today's date
+                return targetDate < today;
+            }
+
+            // Example usage:
+            const specificDate = new Date('2024-11-15');
+            if (hasDatePassed(specificDate)) {
+                document.querySelector('#register').remove();
+                console.log("The date has passed.");
+            } else {
+                console.log("The date has not passed yet.");
+            }
+        </script>
 
         <!-- END OF : USE ONLY WHEN REGISRATIONS ARE OPENED, REMOVE OTHERWISE -->
 

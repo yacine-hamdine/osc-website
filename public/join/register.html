@@ -63,29 +63,6 @@
         </div>
     </header>
 
-    <script defer>
-        // Function to check if today matches a specific date
-        function isToday(targetDate) {
-        const today = new Date();
-        return (
-            today.getFullYear() === targetDate.getFullYear() &&
-            today.getMonth() === targetDate.getMonth() &&
-            today.getDate() === targetDate.getDate()
-        );
-        }
-        console.log("checking date...");
-        const specificDate = new Date('2024-11-15'); 
-        if (isToday(specificDate)) {
-            document.querySelector("#form-container").innerHTML = `
-                <h2 class="subtitle">Registrations are now closed for the 2024/2025 Academic Year.</h2>
-            `;
-            window.location.href = "./index.html";
-            //console.log("form invisible");
-        } else {
-            console.log("form visible");
-        }
-    </script>
-
     <main>
         <div id="form-container">
             <div id="title">
@@ -261,6 +238,30 @@
             </div>
         </div>
     </main>
+
+    <script defer>
+        // Function to check if a given date has passed
+        function hasDatePassed(targetDate) {
+            const today = new Date();
+            // Setting today's time to 00:00:00 to ignore the time portion during comparison
+            today.setHours(0, 0, 0, 0);
+                
+            // Compare the target date with today's date
+            return targetDate < today;
+        }
+
+        // Example usage:
+        const specificDate = new Date('2024-11-15');
+        if (hasDatePassed(specificDate)) {
+            document.querySelector("#form-container").innerHTML = `
+                <h2 class="subtitle">Registrations are now closed for the 2024/2025 Academic Year.</h2>
+            `;
+            window.location.href = "./index.html";
+            console.log("The date has passed.");
+        } else {
+             console.log("The date has not passed yet.");
+        }
+    </script>
     
     <script src="../style/flags.js" defer></script>
 

@@ -183,9 +183,23 @@ header{
     display: none;
 }
 
+#logo{
+    display: flex;
+    justify-content: center;
+    align-items: center;
+}
+
+#logo a{
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    width: 100%;
+}
+
 nav{
     display: flex;
     flex-direction: row;
+    align-items: center;
     gap: 30px;
     margin-left: auto;
 }
@@ -303,6 +317,7 @@ footer #copyright{
 
     nav a{
         width: 100%;
+        text-align: center;
     }
 
     nav .main-btn{

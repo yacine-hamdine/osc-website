@@ -197,6 +197,7 @@ async function showTable(ev, collectionName, filter){
 
     document.querySelectorAll("tr div.showData").forEach((idDiv) => {
         idDiv.addEventListener("click", (el) => {
+            el.stopPropagation();
             showApplyer(parseInt(el.target.textContent));
         });
     });
@@ -219,19 +220,53 @@ async function showTable(ev, collectionName, filter){
 
 let applyers = [];
 
-function showApplyer(id){
+function enableSaveNotes(){
+    document.querySelector("#save-notes").removeAttribute("disabled");
+}
 
+let ID, APPLYER;
+
+function saveNotes(){
+    applicationUpdate(ID, APPLYER.id, "notes", document.querySelector("#applyer-data #notes").value).then(res => {
+        alert(res);
+        return;
+    }).catch(err => {
+        console.error(err);
+        return;
+    });
+}
+
+function setMembership(){
+    applicationUpdate(ID, APPLYER.id, "membership", document.querySelector("#ccptd form select").value).then(res => {
+        alert(res);
+        return;
+    }).catch(err => {
+        console.error(err);
+        return;
+    });
+}   
+
+function showApplyer(id){
     let applyerDialog = document.querySelector("dialog#applyer-data");
 
     let applyer = applyers[id - 1];
+    
+    APPLYER = applyer;
+    ID = id;
 
 
     for(let field in applyer){
         if(document.querySelector(`dialog#applyer-data #${field}`) != null){
-            if(field != null && field != undefined && field != ""){
+            if(field != null && field != undefined && field != "" && field != "notes" && field != "membership"){
                 document.querySelector(`dialog#applyer-data #${field}`).innerHTML = applyer[field];
+            }else if(field == "notes"){
+                document.querySelector(`dialog#applyer-data #${field}`).value = applyer[field];
+            }else if(field == "membership"){
+                document.querySelector(`dialog#applyer-data #${field}`).innerHTML = applyer[field];
+                document.querySelector(`dialog#applyer-data #ccptd form select`).value = applyer[field];
             }else{
                 document.querySelector(`dialog#applyer-data #${field}`).innerHTML = "";
+                document.querySelector(`dialog#applyer-data #${field}`).value = "";
             }
         }
     }
@@ -246,37 +281,22 @@ function showApplyer(id){
             document.querySelectorAll("dialog#applyer-data .content").forEach(el => {
                 el.innerHTML = "";
             });
-            document.querySelector("#notes").addEventListener("input");
-            document.querySelector("#ccptd form button").removeEventListener("click");
+            document.querySelector(`dialog#applyer-data #notes`).value = "";
+            document.querySelector(`dialog#applyer-data #ccptd form select`).value = "";
+            document.querySelector("#applyer-data #notes").removeEventListener("input", enableSaveNotes);
+            document.querySelector("#save-notes").removeEventListener("click", saveNotes);
+            document.querySelector("#ccptd form button").removeEventListener("click", setMembership);
         }
     });
 
 
     // ADD NOTES ---------------------------------------------------------
-    document.querySelector("#notes").addEventListener("input", () => {
-        document.querySelector("#save-notes").removeAttribute("disabled");
-    });
-    document.querySelector("#save-notes").addEventListener("click", () => {
-        applicationUpdate(id, applyer.id, "notes", document.querySelector("#notes").value).then(res => {
-            alert(res);
-            return;
-        }).catch(err => {
-            console.error(err);
-            return;
-        });
-    });
+    document.querySelector("#applyer-data #notes").addEventListener("input", enableSaveNotes);
+    document.querySelector("#save-notes").addEventListener("click", saveNotes);
 
 
     // SET MEMBERSHIP STATUS ---------------------------------------------------------
-    document.querySelector("#ccptd form button").addEventListener("click", () => {
-        applicationUpdate(id, applyer.id, "membership", document.querySelector("#ccptd form select").value).then(res => {
-            alert(res);
-            return;
-        }).catch(err => {
-            console.error(err);
-            return;
-        });
-    });
+    document.querySelector("#ccptd form button").addEventListener("click", setMembership);
 }
 
 async function applicationUpdate(id, docId, type, data){
@@ -288,6 +308,7 @@ async function applicationUpdate(id, docId, type, data){
         });
         document.querySelector(`#applyer-data #${type}`).innerHTML = data;
         document.querySelector(`#applyers-table table tbody tr:nth-of-type(${id}) #${type}`).innerHTML = data;
+        applyers[id - 1][type] = data;
         return 'Updated Successfully';
     } catch (error) {
         console.error('Error updating:', error);

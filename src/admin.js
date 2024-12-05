@@ -171,7 +171,7 @@ async function showTable(ev, collectionName, filter){
                 <td><div>${record["speciality"]}</div></td>
                 <td><div>${record["level"]}</div></td>
                 <td><div>${record["matricule"]}</div></td>
-                <td><div>${record["sub-dep"]}</div></td>
+                <td><div class="sub-dep">${record["sub-dep"]}</div></td>
                 <td><div><details><summary style="background: #ffffff; color: var(--fg-prpl); padding: 3px 7px; border-radius: 50px; cursor: pointer;">Motivations</summary>${record["motivations"]}</details></div></td>
                 <td><div>${record["discord-id"]}</div></td>
                 <td><div><a href="https://www.instagram.com/${(record["instagram-id"] || "").replace("@", "")}" target="_blank" class="link prpl-clr">${record["instagram-id"] || ""}</a></div></td>
@@ -404,7 +404,8 @@ function downloadAsJson(){
         records.push({
                 "first-name": row.querySelector(".name").textContent,
                 "last-name": row.querySelector(".surname").textContent,
-                "email": row.querySelector(".email").textContent
+                "email": row.querySelector(".email").textContent,
+                "sub-department": row.querySelector(".sub-dep").textContent
         });
     });
 

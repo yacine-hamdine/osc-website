@@ -22,6 +22,7 @@ main > div:not(#illustration){
 
 .category#upcoming{
     padding: 50px 0;
+    gap: 50px;
 }
 
 .category#upcoming #event{
@@ -35,6 +36,8 @@ main > div:not(#illustration){
     backdrop-filter: var(--filter-glass);
     -webkit-backdrop-filter: var(--filter-glass);
     padding: 20px 10px;
+    width: 100%;
+    max-width: 90%;
     border-radius: 20px;
     position: relative;
     overflow: hidden;

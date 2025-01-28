@@ -204,6 +204,23 @@ nav{
     margin-left: auto;
 }
 
+/*_____________ Activate only when new upcoming events ____________________*/
+
+nav > a:nth-of-type(2)::after{
+    content: '';
+    display: inline-block;
+    width: 10px;
+    height: 10px;
+    background: var(--fg-orng);
+    position: relative;
+    top: -10px;
+    right: 0px;
+    border-radius: 50px;
+    transition: all ease-in-out .1s;
+}
+
+/*_________________________________________________________________________*/
+
 #flag span{
     display: flex;
     justify-content: center;

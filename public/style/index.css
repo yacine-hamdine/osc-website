@@ -236,12 +236,19 @@ main{
     gap: 5px;
 }
 
+#founders #carousel .founder .photo{
+    aspect-ratio: 1/1;
+    overflow: hidden;
+    border-radius: 50%;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+}
+
 #founders #carousel .founder img{
     width: 100%;
     min-width: 150px;
     max-width: 200px;
-    aspect-ratio: 1/1;
-    border-radius: 50%;
 }
 
 #founders{

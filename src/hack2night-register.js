@@ -96,6 +96,16 @@ const form = document.querySelector("#form form");
 form.addEventListener("submit", (e) => {
     e.preventDefault();
 
+    // Check if Event Registration Deadmine is passed
+    const deadline = new Date("2025-05-01T00:00:00.000Z");
+    const currentDate = new Date();
+
+    if (currentDate > deadline) {
+        alert("Event Registration Deadline Passed.");
+        form.innerHTML = '<h3 class="text">Event Registration Deadline Passed.</h3>'
+        return;
+    }
+
     // Get form data as FormData object
     const form = new FormData(e.target);
     
@@ -107,6 +117,7 @@ form.addEventListener("submit", (e) => {
         //     alert(res);
         // }
         alert(res);
+        form.reset();
     }).catch(err => {
         alert(err);
     });

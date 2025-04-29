@@ -27,14 +27,17 @@ const dashboard = document.querySelector("#dashboard");
 async function launch(user){
     try{
         document.querySelector("#logOut").style.display = "inline-block";
-        fetch(`/admin/dashboard.html`)
+        fetch(`../admin/dashboard.html`)
         .then(response => response.text())
         .then(html => {
             // Load Dashboard
             dashboard.innerHTML = html;
+            // Applyers
             document.querySelector("#showTableBtn").addEventListener('click', (ev) => {showTable(ev, "applyers")});
             document.querySelector("#showAcceptedBtn").addEventListener('click', (ev) => {showTable(ev, "applyers", "membership==Accepted")});
             document.querySelector("#showNotAcceptedBtn").addEventListener('click', (ev) => {showTable(ev, "applyers", "membership==Not Accepted")});
+            // Hack2Night Applyers
+            document.querySelector("#showTableBtnH2n").addEventListener('click', (ev) => {showTable(ev, "hack2night-applyers")});
         })
         .catch(error => {
             console.error('Error loading template:', error);
@@ -139,7 +142,21 @@ async function getTable(collectionName, filter){
 
 async function showTable(ev, collectionName, filter){
 
-    document.getElementById(`${collectionName}-table`).style.visibility = 'visible';
+    // Hide all tables first
+    document.querySelectorAll('[id$="-table"]').forEach(tbl => {
+        tbl.style.visibility = 'hidden';
+    });
+
+    // Show the relevant table
+    const tableElement = document.getElementById(`${collectionName}-table`);
+    if (tableElement) {
+        tableElement.style.visibility = 'visible';
+    } else {
+        console.error(`Element with id "${collectionName}-table" not found in DOM.`);
+        document.querySelector("#message").innerHTML = `Error: Table for "${collectionName}" not found.`;
+        return;
+    }
+
     document.querySelectorAll("#btns > div").forEach(btn => {
         btn.querySelector("button").removeAttribute("disabled");
     });
@@ -149,74 +166,88 @@ async function showTable(ev, collectionName, filter){
 
     // Get the table
     let records = await getTable(collectionName, filter);
-    
+
     if(records == undefined || records == null){
         document.querySelector("#message").innerHTML = `No matching records.`;
         return;
     }
 
-    for(let id = 1; id <= records.length; id++){
-
-        let record = records[id - 1];
-
-        let row = `
-            <tr>
-                <td><div class="showData secondary-btn" data-doc-id="${record.id}">${id}</div></td>
-                <td><div class="name">${record["first-name"]}</div></td>
-                <td><div class="surname">${record["last-name"]}</div></td>
-                <td><div>${record["date-of-birth"]}</div></td>
-                <td><div><a href="mailto:${record["email"]}" target="_blank" class="link prpl-clr email">${record["email"]}</a></div></td>
-                <td><div><a href="tel:${record["phone-number"]}" target="_blank" class="link prpl-clr">${record["phone-number"]}</a></div></td>
-                <td><div>${record["university"]}</div></td>
-                <td><div>${record["speciality"]}</div></td>
-                <td><div>${record["level"]}</div></td>
-                <td><div>${record["matricule"]}</div></td>
-                <td><div class="sub-dep">${record["sub-dep"]}</div></td>
-                <td><div><details><summary style="background: #ffffff; color: var(--fg-prpl); padding: 3px 7px; border-radius: 50px; cursor: pointer;">Motivations</summary>${record["motivations"]}</details></div></td>
-                <td><div>${record["discord-id"]}</div></td>
-                <td><div><a href="https://www.instagram.com/${(record["instagram-id"] || "").replace("@", "")}" target="_blank" class="link prpl-clr">${record["instagram-id"] || ""}</a></div></td>
-                <td><div><a href="${record["linkedin-link"]}" target="_blank" class="link prpl-clr">${record["linkedin-link"] || ""}</a></div></td>
-                <td><div><a href="${record["github-link"]}" target="_blank" class="link prpl-clr">${record["github-link"] || ""}</a></div></td>
-                <td><div><a href="${record["portfolio-link"]}" target="_blank" class="link prpl-clr">${record["portfolio-link"] || ""}</a></div></td>
-                <td><div>${record["has-exp"] || ""}</div></td>
-                <td><div><details><summary style="background: #ffffff; color: var(--fg-prpl); padding: 3px 7px; border-radius: 50px; cursor: pointer;">Experience</summary>${record["exp"] || ""}</details></div></td>
-                <td><div><details><summary style="background: #ffffff; color: var(--fg-prpl); padding: 3px 7px; border-radius: 50px; cursor: pointer;">CS Skills</summary>${record["cs-skills"] || ""}</details></div></td>
-                <td><div><details><summary style="background: #ffffff; color: var(--fg-prpl); padding: 3px 7px; border-radius: 50px; cursor: pointer;">Other Skills</summary>${record["other-skills"] || ""}</details></div></td>
-                <td><div><details><summary style="background: #ffffff; color: var(--fg-prpl); padding: 3px 7px; border-radius: 50px; cursor: pointer;">Notes</summary><div id="notes">${record["notes"] || ""}</div></details></div></td>
-                <td><div id="membership">${record["membership"] || ""}</div></td>
-            </tr>
-        `; 
-
-        let tr = document.createElement("tr");
-        document.querySelector(`#${collectionName}-table table tbody`).appendChild(tr);
-        tr.innerHTML = row;
-
+    if (collectionName === "applyers") {
+        for(let id = 1; id <= records.length; id++){
+            let record = records[id - 1];
+            let row = `
+                <tr>
+                    <td><div class="showData secondary-btn" data-doc-id="${record.id}">${id}</div></td>
+                    <td><div class="name">${record["first-name"]}</div></td>
+                    <td><div class="surname">${record["last-name"]}</div></td>
+                    <td><div>${record["date-of-birth"]}</div></td>
+                    <td><div><a href="mailto:${record["email"]}" target="_blank" class="link prpl-clr email">${record["email"]}</a></div></td>
+                    <td><div><a href="tel:${record["phone-number"]}" target="_blank" class="link prpl-clr">${record["phone-number"]}</a></div></td>
+                    <td><div>${record["university"]}</div></td>
+                    <td><div>${record["speciality"]}</div></td>
+                    <td><div>${record["level"]}</div></td>
+                    <td><div>${record["matricule"]}</div></td>
+                    <td><div class="sub-dep">${record["sub-dep"]}</div></td>
+                    <td><div><details><summary style="background: #ffffff; color: var(--fg-prpl); padding: 3px 7px; border-radius: 50px; cursor: pointer;">Motivations</summary>${record["motivations"]}</details></div></td>
+                    <td><div>${record["discord-id"]}</div></td>
+                    <td><div><a href="https://www.instagram.com/${(record["instagram-id"] || "").replace("@", "")}" target="_blank" class="link prpl-clr">${record["instagram-id"] || ""}</a></div></td>
+                    <td><div><a href="${record["linkedin-link"]}" target="_blank" class="link prpl-clr">${record["linkedin-link"] || ""}</a></div></td>
+                    <td><div><a href="${record["github-link"]}" target="_blank" class="link prpl-clr">${record["github-link"] || ""}</a></div></td>
+                    <td><div><a href="${record["portfolio-link"]}" target="_blank" class="link prpl-clr">${record["portfolio-link"] || ""}</a></div></td>
+                    <td><div>${record["has-exp"] || ""}</div></td>
+                    <td><div><details><summary style="background: #ffffff; color: var(--fg-prpl); padding: 3px 7px; border-radius: 50px; cursor: pointer;">Experience</summary>${record["exp"] || ""}</details></div></td>
+                    <td><div><details><summary style="background: #ffffff; color: var(--fg-prpl); padding: 3px 7px; border-radius: 50px; cursor: pointer;">CS Skills</summary>${record["cs-skills"] || ""}</details></div></td>
+                    <td><div><details><summary style="background: #ffffff; color: var(--fg-prpl); padding: 3px 7px; border-radius: 50px; cursor: pointer;">Other Skills</summary>${record["other-skills"] || ""}</details></div></td>
+                    <td><div><details><summary style="background: #ffffff; color: var(--fg-prpl); padding: 3px 7px; border-radius: 50px; cursor: pointer;">Notes</summary><div id="notes">${record["notes"] || ""}</div></details></div></td>
+                    <td><div id="membership">${record["membership"] || ""}</div></td>
+                </tr>
+            `;
+            let tr = document.createElement("tr");
+            document.querySelector(`#${collectionName}-table table tbody`).appendChild(tr);
+            tr.innerHTML = row;
+        }
+    } else if (collectionName === "hack2night-applyers") {
+        for(let id = 1; id <= records.length; id++){
+            let record = records[id - 1];
+            let row = `
+                <tr>
+                    <td><div class="showData secondary-btn" data-doc-id="${record.id}">${id}</div></td>
+                    <td><div class="name">${record["name"] || record["first-name"] || ""}</div></td>
+                    <td><div class="email">${record["email"]}</div></td>
+                    <td><div>${record["phone-number"]}</div></td>
+                    <td><div>${record["university"]}</div></td>
+                    <td><div>${record["speciality"]}</div></td>
+                    <td><div>${record["level"]}</div></td>
+                    <td><div>${record["motivations"]}</div></td>
+                </tr>
+            `;
+            let tr = document.createElement("tr");
+            document.querySelector(`#${collectionName}-table table tbody`).appendChild(tr);
+            tr.innerHTML = row;
+        }
     }
 
     document.querySelector("#message").innerHTML = `${records.length} records found. (filter: ${filter?.split("==")[1] || "none"})`;
 
-    document.querySelectorAll("tr div.showData").forEach((idDiv) => {
+    document.querySelectorAll(`#${collectionName}-table tr div.showData`).forEach((idDiv) => {
         idDiv.addEventListener("click", (el) => {
             el.stopPropagation();
-            showApplyer(parseInt(el.target.textContent));
+            if (collectionName === "applyers") {
+                showApplyer(parseInt(el.target.textContent));
+            } else if (collectionName === "hack2night-applyers") {
+                showHack2nightApplyer(parseInt(el.target.textContent));
+            }
         });
     });
-
-    applyers = [...records];
-
 
     // Enable Download Buttons
     document.getElementById("downloadBtns").style.display = "flex";
     document.querySelectorAll("#downloadBtns button").forEach(btn => {
         btn.addEventListener("click", (ev) =>  {
-            downloadNameSurnameEmailAs(ev.target.dataset.downloadFormat);
+            downloadNameSurnameEmailAs(ev.target.dataset.downloadFormat, collectionName, records);
         });
     })
-
 }
-
-/* ------------------------------------------------------------------------------------------------------------------ */
-
 
 let applyers = [];
 

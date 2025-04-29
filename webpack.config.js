@@ -4,6 +4,7 @@ module.exports = {
     entry: {
       home: './src/newsletter.js',
       register: './src/register.js',
+      hack2nightRegister: './src/hack2night-register.js',
       admin: './src/admin.js'
     },
     output: {

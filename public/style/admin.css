@@ -40,37 +40,44 @@ form > *{
     gap: 15px;
 }
 
-#applyers-table{
+.subtitle {
+    font-size: 1.5em;
+    font-weight: bold;
+    margin-bottom: 10px;
+}
+
+.data-table {
     max-width: 99vw;
     padding: 0 10px;
     overflow-x: auto;
-    visibility: hidden;
+    /* Remove visibility: hidden; or set to visible */
+    visibility: visible;
 }
 
-#applyers-table table{
+.data-table table{
     width: auto;
     border-collapse: separate; /* Allows spacing between borders */
     border-spacing: 0; /* Ensures no extra space between cells */
     border-radius: 20px;
 }
 
-#applyers-table table tr:first-of-type th:first-of-type{
+.data-table  table tr:first-of-type th:first-of-type{
     border-top-left-radius: 20px;
 }
 
-#applyers-table table tr:first-of-type th:last-of-type{
+.data-table  table tr:first-of-type th:last-of-type{
     border-top-right-radius: 20px;
 }
 
-#applyers-table table tr:last-of-type td:first-of-type{
+.data-table  table tr:last-of-type td:first-of-type{
     border-bottom-left-radius: 20px;
 }
 
-#applyers-table table tr:last-of-type td:last-of-type{
+.data-table  table tr:last-of-type td:last-of-type{
     border-bottom-right-radius: 20px;
 }
 
-#applyers-table table th, #applyers-table table td{
+.data-table  table th, .data-table  table td{
     padding: 5px 10px;
     text-align: center;
     border-top: 1px solid #ffffff;
@@ -79,21 +86,21 @@ form > *{
     overflow-y: auto;
 }
 
-#applyers-table table tr td div:not(#applyers-table table tr td:first-of-type div){
+.data-table  table tr td div:not(.data-table  table tr td:first-of-type div){
     min-width: 150px;
     text-align: center;
 }
 
-#applyers-table table th:not(:first-of-type), 
-#applyers-table table td:not(:first-of-type) {
+.data-table  table th:not(:first-of-type), 
+.data-table  table td:not(:first-of-type) {
     border-left: 1px solid #ffffff; /* Keep internal vertical borders */
 }
 
-#applyers-table table th{
+.data-table  table th{
     background-color: var(--fg-prpl);
 }
 
-#applyers-table table tr td:first-of-type div{
+.data-table  table tr td:first-of-type div{
     cursor: pointer;
 }
 
@@ -126,7 +133,7 @@ form > *{
     padding: 0 10px;
 }
 
-dialog#applyer-data{
+dialog.modal-data {
     position: fixed;
     top: 50%;
     left: 50%;
@@ -142,7 +149,7 @@ dialog#applyer-data{
     border: 1px solid #ffffff;
 }
 
-dialog#applyer-data > *{
+dialog.modal-data  > *{
     word-break: break-all;
 }
 
@@ -173,22 +180,37 @@ dialog#applyer-data > div{
     align-items: center;
 }
 
-dialog#applyer-data > div > div{
+dialog#hack2night-applyer-data > div{
+    display: grid;
+    grid-template-columns: repeat(5, 1fr);
+    grid-template-areas: "frst-nm frst-nm frst-nm frst-nm close"
+                         "ml ml ml ml ml"
+                         "phn-nmbr phn-nmbr phn-nmbr phn-nmbr phn-nmbr"
+                         "unvrst unvrst unvrst unvrst unvrst"
+                         "spclt spclt spclt spclt spclt"
+                         "lvl lvl mtrcl mtrcl mtrcl"
+                         "mtvtn mtvtn mtvtn mtvtn mtvtn";
+    gap: 5px;
+    justify-items: left;
+    align-items: center;
+}
+
+dialog.modal-data  > div > div{
     width: 100%;
 }
 
-dialog#applyer-data > div > div#frst-nm, dialog#applyer-data > div > div#lst-nm, dialog#applyer-data > div > div#close{
+dialog.modal-data  > div > div#frst-nm, dialog.modal-data  > div > div#lst-nm, dialog.modal-data  > div > div#close{
     display: flex;
     justify-content: left;
     align-items: center;
 }
 
-dialog#applyer-data > div > div span.icon svg{
+dialog.modal-data  > div > div span.icon svg{
     position: relative;
     top: 5px;
 }
 
-dialog#applyer-data div div#close span.close{
+dialog.modal-data  div div#close span.close{
     grid-area: close;
     width: 40px;
     height: 40px;
@@ -201,87 +223,87 @@ dialog#applyer-data div div#close span.close{
     color: #ffffff;
 }
 
-dialog#applyer-data div div#frst-nm{
+dialog.modal-data  div div#frst-nm{
     grid-area: frst-nm;
 }
 
-dialog#applyer-data div div#lst-nm{
+dialog.modal-data  div div#lst-nm{
     grid-area: lst-nm;
 }
 
-dialog#applyer-data div div#dt-f-brth{
+dialog.modal-data  div div#dt-f-brth{
     grid-area: dt-f-brth;
 }
 
-dialog#applyer-data div div#ml{
+dialog.modal-data  div div#ml{
     grid-area: ml;
 }
 
-dialog#applyer-data div div#phn-nmbr{
+dialog.modal-data  div div#phn-nmbr{
     grid-area: phn-nmbr;
 }       
 
-dialog#applyer-data div div#unvrst{
+dialog.modal-data  div div#unvrst{
     grid-area: unvrst;
 }
 
-dialog#applyer-data div div#spclt{
+dialog.modal-data  div div#spclt{
     grid-area: spclt;
 }
 
-dialog#applyer-data div div#lvl{
+dialog.modal-data  div div#lvl{
     grid-area: lvl;
 }
 
-dialog#applyer-data div div#mtrcl{
+dialog.modal-data  div div#mtrcl{
     grid-area: mtrcl;
 }
 
-dialog#applyer-data div div#mtvtn{
+dialog.modal-data  div div#mtvtn{
     grid-area: mtvtn;
 }
 
-dialog#applyer-data div div#xprnc{
+dialog.modal-data  div div#xprnc{
     grid-area: xprnc;
 }
 
-dialog#applyer-data div div#sb-dp{
+dialog.modal-data  div div#sb-dp{
     grid-area: sb-dp;
 }
 
-dialog#applyer-data div div#cs-sklls{
+dialog.modal-data  div div#cs-sklls{
     grid-area: cs-sklls;
 }
 
-dialog#applyer-data div div#thr-sklls{
+dialog.modal-data  div div#thr-sklls{
     grid-area: thr-sklls;
 }
 
-dialog#applyer-data div div#dscrd{
+dialog.modal-data  div div#dscrd{
     grid-area: dscrd;
 }
 
-dialog#applyer-data div div#nstgrm{
+dialog.modal-data  div div#nstgrm{
     grid-area: nstgrm;
 }
 
-dialog#applyer-data div div#lnkdn{
+dialog.modal-data  div div#lnkdn{
     grid-area: lnkdn;
 }
 
-dialog#applyer-data div div#gthb{
+dialog.modal-data  div div#gthb{
     grid-area: gthb;
 }
 
-dialog#applyer-data div div#prtfl{
+dialog.modal-data  div div#prtfl{
     grid-area: prtfl;
 }
 
-dialog#applyer-data div div#nts{
+dialog.modal-data  div div#nts{
     grid-area: nts;
 }
 
-dialog#applyer-data div div#ccptd{
+dialog.modal-data  div div#ccptd{
     grid-area: ccptd;
 }
 
@@ -290,7 +312,7 @@ dialog#applyer-data div div#ccptd{
         padding: 3px 6px;
     }
 
-    dialog#applyer-data > div{
+    dialog.modal-data  > div{
         grid-template-areas: "frst-nm frst-nm frst-nm frst-nm close"
                              "lst-nm lst-nm lst-nm lst-nm close"
                              "dt-f-brth dt-f-brth dt-f-brth dt-f-brth dt-f-brth"

@@ -37,7 +37,41 @@ async function launch(user){
             document.querySelector("#showAcceptedBtn").addEventListener('click', (ev) => {showTable(ev, "applyers", "membership==Accepted")});
             document.querySelector("#showNotAcceptedBtn").addEventListener('click', (ev) => {showTable(ev, "applyers", "membership==Not Accepted")});
             // Hack2Night Applyers
-            document.querySelector("#showTableBtnH2n").addEventListener('click', (ev) => {showTable(ev, "hack2night-applyers")});
+            // document.querySelector("#showTableBtnH2n").addEventListener('click', (ev) => {showTable(ev, "hack2night-applyers")});
+            document.querySelector("#showTableBtnH2n").addEventListener("click", () => {
+                const db = getFirestore(app);
+
+            // Convert array of objects to CSV
+            function toCSV(dataArray) {
+            if (dataArray.length === 0) return '';
+            const headers = Object.keys(dataArray[0]);
+            const csvRows = [
+                headers.join(','), // header row
+                ...dataArray.map(row =>
+                headers.map(field => JSON.stringify(row[field] ?? '')).join(',')
+                ),
+            ];
+            return csvRows.join('\n');
+            }
+
+            // Main export: download collection as CSV string
+            async function downloadCollectionAsCSV(collectionName) {
+            const snapshot = await getDocs(collection(db, collectionName));
+            const data = snapshot.docs.map(doc => ({ id: doc.id, ...doc.data() }));
+            return toCSV(data);
+            }
+
+            downloadCollectionAsCSV('hack2night-applyers').then(csv => {
+            const blob = new Blob([csv], { type: 'text/csv' });
+            const url = URL.createObjectURL(blob);
+            const a = document.createElement('a');
+            a.href = url;
+            a.download = 'data.csv';
+            a.click();
+            URL.revokeObjectURL(url);
+            
+            });
+            });
         })
         .catch(error => {
             console.error('Error loading template:', error);
@@ -474,3 +508,7 @@ function downloadNameSurnameEmailAs(format){
         break;
     }
 }
+
+
+
+

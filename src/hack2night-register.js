@@ -73,7 +73,7 @@ async function register(data){
         const docRef = doc(db, "hack2night-applyers", connect.uid);
         await setDoc(docRef, user); // Write the data to the document
         // // Edit UI
-        // form.innerHTML = '<div><h2 style="width: 100%;"><span class="subtitle">REGISTRATION</span> <span class="subtitle prpl-clr">SUCCESSFUL</span> <span class="subtitle orgn-clr">!</span></h2><h2 class="text">You will receive an email from us in next days insha-allah.</h2></div><div style="max-width: 100%;"><img src="../assets/illustrations/success.svg" style="width: 100%;" alt="success"></div>';
+        // formElement.innerHTML = '<div><h2 style="width: 100%;"><span class="subtitle">REGISTRATION</span> <span class="subtitle prpl-clr">SUCCESSFUL</span> <span class="subtitle orgn-clr">!</span></h2><h2 class="text">You will receive an email from us in next days insha-allah.</h2></div><div style="max-width: 100%;"><img src="../assets/illustrations/success.svg" style="width: 100%;" alt="success"></div>';
         // window.scrollTo({ top: 0, left: 0, behavior: "smooth" });
 
         // Sign out the current anonymous user
@@ -91,13 +91,13 @@ async function register(data){
     
 }
 
-const form = document.querySelector("#form form");
+const formElement = document.querySelector("#form form");
 
-form.addEventListener("submit", (e) => {
+formElement.addEventListener("submit", (e) => {
     e.preventDefault();
 
     // Check if Event Registration Deadmine is passed
-    const deadline = new Date("2025-05-01T00:00:00.000Z");
+    const deadline = new Date("2025-05-01T12:00:00+01:00");
     const currentDate = new Date();
 
     if (currentDate > deadline) {
@@ -113,11 +113,10 @@ form.addEventListener("submit", (e) => {
     const data = Object.fromEntries(form.entries());
 
     register(data).then(res => {
-        // if(res != "Registered Successfully !"){
-        //     alert(res);
-        // }
         alert(res);
-        form.reset();
+        if(res == "Registered Successfully !"){
+            formElement.reset();
+        }
     }).catch(err => {
         alert(err);
     });
